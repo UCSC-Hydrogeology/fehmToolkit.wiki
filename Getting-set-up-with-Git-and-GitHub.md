@@ -16,7 +16,7 @@ This will pull down the most recent copy of the code for you to start using. Thi
     1. Navigate to where you want your copy of the repository to be (e.g. `cd ~/code`)
     1. Run the command with the pasted URL at the end, like this: `git clone git@github.com:...`
 
-## Getting access to make changes
+## Setting up access to make changes
 This project is open-source, so you can `clone` and `pull` changes without any special permission. But you'll need to be a collaborator on the project to be able to `push` your own changes, and be involved in code reviews.
 
 1. Get invited to the repository or project
