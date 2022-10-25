@@ -1,5 +1,5 @@
 ## Introduction to Git and GitHub
-This guide will get you set up using both Git and GitHub (these are distinct things!), and show how to use them to work on fehmtk.
+This guide will get you set up using both Git and GitHub (these are different things!), and show how to use them to work on fehmtk.
 
 **Git:** an open source version control software that runs on your computer, usually accessed via the command line.
 **Github:** online hosting for git repositories, allowing code to be shared. Includes support for pull requests and code review.
@@ -32,7 +32,7 @@ This project is open-source, so you can `clone` and `pull` changes without any s
         ```
     1. Add `ssh-add -K ~/.ssh/id_ed25519 &> /dev/null` to your `~/.bash_profile` or `~/.zprofile`
         * If you don't know which shell you're using, `echo $SHELL` should tell you
-    1. Upload your public key to GitHub ([here](https://github.com/settings/keys))
+    1. Upload your public key to the [GitHub settings page](https://github.com/settings/keys)
         * Public key: `~/.ssh/id_ed25519.pub`
         * Never share your private key anywhere!
     1. Test with `ssh -T git@github.com`
@@ -43,7 +43,7 @@ This project is open-source, so you can `clone` and `pull` changes without any s
 * [Fork](https://fork.dev/) is the GUI recommended in the UCSC-Hydrogeology group. It is lightweight and operates via your SSH key, so doesn't require any additional setup. There is a free version, but lifetime licenses are also affordable.
 
 ### Tutorials and slides
-* (HubSpot's Git/GitHub tutorial](https://product.hubspot.com/blog/git-and-github-tutorial-for-beginners) is very good and comes highly recommended. This has you create your own new repository to experiment and learn with, and exposes you to all of the core concepts of collaboration via Git and GitHub.
+* [HubSpot's Git/GitHub tutorial](https://product.hubspot.com/blog/git-and-github-tutorial-for-beginners) is very good and comes highly recommended. This has you create your own new repository to experiment and learn with, and exposes you to all of the core concepts of collaboration via Git and GitHub.
     * You can work through the tutorial using the command line or Fork, depending on which you want to learn
 * [Git's official tutorial](https://git-scm.com/docs/gittutorial) is quite good, and exposes you to a broad range of commands on the CLI that can help better how Git works.
     * This is better using the CLI, many of the topics covered don't translate well to GUI use
