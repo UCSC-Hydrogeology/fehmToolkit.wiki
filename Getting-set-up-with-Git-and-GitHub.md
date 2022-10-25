@@ -36,3 +36,16 @@ This project is open-source, so you can `clone` and `pull` changes without any s
         * Public key: `~/.ssh/id_ed25519.pub`
         * Never share your private key anywhere!
     1. Test with `ssh -T git@github.com`
+
+## Getting started with Git
+### CLI or GUI?
+* Git is usually accessed via the Terminal in a command line interface (CLI). Many prefer using a graphical user interface (GUI) instead, and there are many available.
+* [Fork](https://fork.dev/) is the GUI recommended in the UCSC-Hydrogeology group. It is lightweight and operates via your SSH key, so doesn't require any additional setup. There is a free version, but lifetime licenses are also affordable.
+
+### Tutorials and slides
+* (HubSpot's Git/GitHub tutorial](https://product.hubspot.com/blog/git-and-github-tutorial-for-beginners) is very good and comes highly recommended. This has you create your own new repository to experiment and learn with, and exposes you to all of the core concepts of collaboration via Git and GitHub.
+    * You can work through the tutorial using the command line or Fork, depending on which you want to learn
+* [Git's official tutorial](https://git-scm.com/docs/gittutorial) is quite good, and exposes you to a broad range of commands on the CLI that can help better how Git works.
+    * This is better using the CLI, many of the topics covered don't translate well to GUI use
+    * Note, this tutorial doesn't interact with GitHub at all
+* [Git basics slides](https://docs.google.com/presentation/d/1CDegV4cGEJnz6JwGzoCN26UOs8XsWByL-SkAx9VTy0Q/edit?usp=sharing), put together as an introduction and has slides on most important concepts
