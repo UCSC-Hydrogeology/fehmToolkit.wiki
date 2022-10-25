@@ -13,11 +13,11 @@ This is a step-by-step tutorial describing an entire modeling workflow using LaG
 It will take you through numerous steps, from grid generation to post-processing, with asides to explain why things are done in a particular way where relevant.
 
 Setting up FEHM and running a simulation comprises five main parts:
-1. software setup
-1. mesh generation
-1. preprocessing
-1. simulation
-1. postprocessing
+1. Software setup
+1. Mesh generation
+1. Preprocessing
+1. Simulation
+1. Postprocessing
 
 We'll start with a set of initial files for a simple example involving a 10km x 10km x 4km box, intended to represent a piece of upper ocean crust. Much of the design and decision making that normally go into configuring effective simulations has been done for you, which should help speed things along the first time. By the end, you will have a mesh and completed conductive and coupled simulations, which you can use as a starting point before taking on more complex modeling problems.
 
@@ -103,3 +103,14 @@ You will need current versions of FEHM, LaGrit, GMV, and the “gofehml3” shel
         ```
 
     1. See [above](#system-shell) for discussion on system shells and their configuration files
+
+## Commands and usage
+**TODO(dustin):** review Table 1, probably want to add python, conda, etc.
+
+Table 1 summarizes the commands you can type into terminal, the software they refer to, and which part of the process they’re used for:
+| Command | Software | Purpose |
+| ------- | -------- | ------- |
+| matlab | MATLAB | Preprocessing, Postprocessing |
+| lagritl | LaGriT | Mesh generation |
+| gmvl | GMV | Mesh generation, Preprocessing, Postprocessing |
+| gofehml3 | FEHM | Simulation |
