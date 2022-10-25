@@ -1,7 +1,8 @@
 Welcome to the fehmToolkit wiki!
 
 ## Tutorials
-Starting point for new users, step-by-step guides to get you started and get into using `fehmtk`!
+Starting point for new users, step-by-step guides for beginners using `fehmtk`
+* TODO
 
 ## How-to guides
 Recipes for solving common problems.
