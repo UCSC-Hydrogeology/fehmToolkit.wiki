@@ -5,7 +5,7 @@ Starting point for new users, step-by-step guides to get you started and get int
 
 ## How-to guides
 Recipes for solving common problems.
-* [Getting set up with Git and GitHub](../Getting-set-up-with-Git-and-GitHub)
+* [Getting set up with Git and GitHub](wiki/Getting-set-up-with-Git-and-GitHub)
 
 ## Reference
 Technical documentation of the code and CLI commands.
