@@ -20,7 +20,19 @@ This will pull down the most recent copy of the code for you to start using. Thi
 This project is open-source, so you can `clone` and `pull` changes without any special permission. But you'll need to be a collaborator on the project to be able to `push` your own changes, and be involved in code reviews.
 
 1. Get invited to the repository or project
-    1. Ask one of the project owners to add you to the [fehmToolkit](https://github.com/UCSC-Hydrogeology/fehmToolkit) repository or the [UCSC-Hydrogeology](https://github.com/UCSC-Hydrogeology) organisation. The latter gives you access to all repositories under its umbrella.
+    1. Ask one of the project owners to add you to the [UCSC-Hydrogeology](https://github.com/UCSC-Hydrogeology) organisation
+        * Can get access to the [fehmToolkit](https://github.com/UCSC-Hydrogeology/fehmToolkit) repository alone, if more appropriate
     1. Accept the invite (should come via email)
 1. Add SSH keys to GitHub (do this once per computer!)
-    1. Generate a new SSH key:
+    1. Open a command line window (`Terminal` on Mac)
+    1. Generate a new SSH key (keep the default location `~/.ssh/id_ed25519`)
+        ```zsh
+        ssh-keygen -t ed25519 -C "your_email@example.com"
+        ssh-add -K ~/.ssh/id_ed25519
+        ```
+    1. Add `ssh-add -K ~/.ssh/id_ed25519 &> /dev/null` to your `~/.bash_profile` or `~/.zprofile`
+        * If you don't know which shell you're using, `echo $SHELL` should tell you
+    1. Upload your public key to GitHub ([here](https://github.com/settings/keys))
+        * Public key: `~/.ssh/id_ed25519.pub`
+        * Never share your private key anywhere!
+    1. Test with `ssh -T git@github.com`
