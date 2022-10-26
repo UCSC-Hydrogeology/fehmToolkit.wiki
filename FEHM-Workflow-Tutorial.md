@@ -397,7 +397,7 @@ Now experiment with turning on node information:
 1. Click on `Ctrl-2` -> `Point Size` in the menubar.
     1. Increase the size of the nodes a bit
 
-We can also get information for specific nodes on the screen, lets try:
+We can also get information for specific nodes on the screen:
 1. Click `Calculate` -> `Query Data`
     1. Check `Get Node Data From Screen`
 1. While this is enabled, click on a few nodes to get detailed information about each.
@@ -405,6 +405,6 @@ We can also get information for specific nodes on the screen, lets try:
     1. Keep in mind that nodes must be turned on for this to work.
 
 ### Cutting away the grid
-We can also cut away part of the mesh to see what is going on inside:
+Cut away part of the mesh to see what is going on inside:
 1. Click `Ctrl-3` -> `Subset` -> `Nodes, Cells, Tracers`
     1. Inside this panel, use sliders or type to set the minimum and maximum area to display.
