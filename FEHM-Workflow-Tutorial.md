@@ -421,7 +421,7 @@ Setting up an FEHM simulation requires the following preprocessing steps to be c
 * Specify initial conditions
 * Specify boundary conditions
 * Assign rock properties
-* Configuring runtime parameters for FEHM
+* Configure FEHM input
 
 We generally refer to two different types of simulations when we work in FEHM: **conductive** and **coupled**. Conductive simulations are simpler, so we'll start there, but it's good to highlight some of the differences here:
 * Conductive simulations
@@ -531,4 +531,10 @@ One of the files created is `cond/config.yaml`. This is the main file for contro
 | _outside.zone | LaGriT | List of zones describing external surfaces of the mesh, and all constituent nodes |
 
 ### Boundary conditions
-**TODO(dustin):** Start with opening input file template, seeing sections to update, then copy over filled version. Explain that BCs are ultimately defined here, but complex ones can reference external files. Mention we'll go over in more detail later, focus is currently on BCs, refer to anatomy of input file section for more detail. Point out top boundary condition, then file reference for bottom. Separate section for generating .hflx file referenced.
+**TODO(dustin):** Copy most existing content. Explain that BCs are ultimately defined in FEHM input (.dat) file, but for now we want to create a file defining the bottom boundary heat input. Mention plans for top boundary, that we'll define it later, and reference the FEHM input section. Then run heat_in
+
+### Rock properties
+**TODO(dustin):** Copy existing content.
+
+### Configure FEHM input
+**TODO(dustin):** Start with opening input file template, seeing sections to update, then copy over filled version. Point out BCs and property assignments, mention files on their own do nothing without reference here. Move "anatomy of simulation" discussion here, or as a separate section.
