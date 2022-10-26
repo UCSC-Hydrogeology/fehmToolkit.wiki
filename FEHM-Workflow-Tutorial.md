@@ -43,8 +43,24 @@ Next you will need a proper text editor.
     * Alternatives for Linux systems include [nano](https://www.nano-editor.org/) and [Vim](https://www.vim.org/), though the latter is particularly unintuitive if you haven't used it before.
 * Modern options for use outside the lab workstations include [SublimeText](https://www.sublimetext.com/) or [VS Code](https://code.visualstudio.com/).
 
+## Core software
+You will need current versions of FEHM, LaGrit, GMV, and the “gofehml3” shell script in your system PATH.
+
+1. Check with senior members of the lab to ensure that our versions of FEHM and LaGrit are up to date.
+    * With you getting started, now is a great time to consider an upgrade.
+    * Current versions are on the hydrosci workspace at `/proj/hydrosci_ws/FEHM_ws/fehmTutorial/software/`.
+    * Newest versions can be found on the [FEHM release page](https://github.com/lanl/FEHM/releases) and the [LaGriT release page](https://github.com/lanl/LaGriT/releases).
+1. Copy the (hopefully up to date) software to your home directory:
+
+    ```zsh
+    mkdir ~/bin
+    scp –r /proj/hydrosci_ws/FEHM_ws/fehmTutorial/software/* ~/bin
+    ```
+
+1. Add this folder to your PATH, the process for doing so is described in the section below.
+
 ## System shell
-Now we should understand some basics about your system shell.
+Now we should understand some basics about your system shell. We'll need this to add the `~/bin` to your system PATH.
 
 The "system shell" is a basic programming language for interacting with your computer via a terminal. There are many shells, and they have changed over the years. Most are compatible with both Mac and Linux.
 
@@ -54,15 +70,31 @@ The "system shell" is a basic programming language for interacting with your com
     echo $SHELL
     ```
 
-    * The response should be something like `/bin/zsh`, which would mean you are running `zsh`
-        * Common shells include (from newest to oldest): `zsh`, `bash`, `tcsh`, `csh`
+    * The response should be something like `/bin/zsh`, which would mean you are running `zsh`.
+        * Common shells include (from newest to oldest): `zsh`, `bash`, `tcsh`, `csh`.
             * If yours isn't in this list, you should probably understand what you're using and why - might be time to ask for help or update this tutorial!
-    * Each shell has it's own configuration file, which runs a list of commands when you open a new terminal
+    * Each shell has it's own configuration file, which runs a list of commands when you open a new terminal.
         * These reside in your home directory (`~`) with a filename based on the shell:
             * i.e. `~/.zshrc`, `~/.bashrc`, `~/.tcshrc`, `~/.cshrc`
-1. Make a note of your shell and the configuration file it uses
-1. Check if you already have a configuration file (e.g. `ls ~/.zshrc` if you're using `zsh`)
-    1. If not, open your text editor and save a blank one there now, we will add to this later
+1. Open your the configuration file for your shell in your text editor.
+    1. If it doesn't exist, create a new one instead.
+1. Add one of the following lines to your configuration file, depending on the type of shell you have:
+    * For `zsh` or `bash`:
+
+        ```zsh
+        export PATH=~/bin:$PATH
+        ```
+
+    1. For `tcsh` or `csh`:
+
+        ```csh
+        setenv PATH ~/bin:$PATH
+        ```
+
+1. Save the file.
+1. Close and reopen all terminals to force the changes to take effect.
+1. Try one of the commands (e.g. `lagritl` or `gmvl`) to test it all works.
+    1. **Note:** don't run this test while `~/bin` is your current directory, since that would work regardless of your PATH setup!
 
 ***
 **TODO(dustin):** Check the .cshrc file to ensure it's still relevant. Update description below as needed.
@@ -75,34 +107,6 @@ cp /proj/hydrosci_ws/FEHM_ws/fehmTutorial/templates/.cshrc ~
 
 This template .cshrc file also allows you to use MATLAB on the Linux network. If you are not using the template, simply add “addpackage matlab” to your own .cshrc file instead. Once you have all this set up, close and reopen all terminals so that the changes can take effect.
 ***
-
-## Core software
-You will need current versions of FEHM, LaGrit, GMV, and the “gofehml3” shell script in your system PATH.
-
-1. Check with senior members of the lab to ensure that our versions of FEHM and LaGrit are up to date.
-    * With you getting started, now is a great time to consider an upgrade.
-    * Current versions are on the hydrosci workspace at `/proj/hydrosci_ws/FEHM_ws/fehmTutorial/software/`
-    * Newest versions can be found on the [FEHM release page](https://github.com/lanl/FEHM/releases) and the [LaGriT release page](https://github.com/lanl/LaGriT/releases)
-1. Copy the (hopefully up to date) software to your home directory:
-
-    ```zsh
-    mkdir ~/bin
-    scp –r /proj/hydrosci_ws/FEHM_ws/fehmTutorial/software/* ~/bin
-    ```
-
-1. Add this folder to your PATH, by adding following line to your `~/.zshrc` or `~/.bashrc` file:
-
-    ```zsh
-    export PATH=~/bin:$PATH
-    ```
-
-    1. If you are using `tcsh` or `csh`, add the following to your `~/.tcshrc` or `~/.cshrc` file instead:
-
-        ```csh
-        setenv PATH ~/bin:$PATH
-        ```
-
-    1. See [above](#system-shell) for discussion on system shells and their configuration files
 
 ## Commands and usage
 **TODO(dustin):** review Table 1, probably want to add python, conda, etc.
