@@ -120,10 +120,17 @@ Table 1 summarizes the commands you can type into terminal, the software they re
 | gofehml3 | FEHM | Simulation |
 
 # II. Mesh generation
+To run an FEHM simulation, you will first need to construct a **mesh** (or "grid").
+* A mesh consists of **nodes** and **elements**.
+* Nodes are points in your model domain where properties are assigned and are where heat and fluid flow, temperature, pressure, etc. are calculated by the model.
+* Elements form the connections between nodes, and define how fluid and heat can flow in the simulation.
+    * In 2D, typical elements are triangles (connecting 3 nodes).
+    * In 3D, typical elements are tetrahedra (or “tets”; connecting 4 nodes).
+* You may also see references to **cells** while working with FEHM. These are node-centered regions that each node effectively represents.
+    * The borders of each cell are defined halfway between one node its connected neighbors, along edges defined by elements.
+* See [FEHM documentation](https://lanl.github.io/FEHM/) and its references for more information on finite volume representations and voronoi cells.
+
 ## Setting up a working directory
-
-To run an FEHM simulation, you will first need to construct a mesh (also called a grid). A mesh consists of a series of nodes and elements. Nodes are points in your model domain where properties are assigned and are ultimately where heat and fluid flow, temperature, pressure, and so forth are calculated by the model. We use elements in 3D that are tetrahedra (4 pointed pyramids, or “tets”) that form connections between nodes in the mesh. In 2D, we use elements that are triangles, and otherwise serve the same purpose. These elements define how fluid and heat can flow in the simulation. FEHM can work with other geometries as well, but we assume these in the rest of the tutorial. You may also see references to cells while working with FEHM. These are node-centered regions that each node effectively represents (the borders of each cell are defined halfway between one node and the nearest node in each direction). Please see FEHM documentation and associated papers/reports for more information on finite volume representations, voronoi cells, and FEHM.  
-
 To start, you’ll need to set up a working directory for your FEHM simulations, a working directory for this tutorial, and a mesh directory. You can call these whatever you like, but something like FEHM and tutWork would be appropriate. This looks something like this:
 
 ```zsh
