@@ -32,7 +32,7 @@ To begin, you will need a basic working knowledge of the terminal in Mac/Linux s
         * Basic navigation (`cd`, `ls`, `~`, `..`, `.`)
         * File manipulation (`mv`, `cp`, `mkdir`, `rm`)
         * Other common commands (e.g. `man`, `cat`, `less`, `scp`)
-* There are also some simple overviews on the HydroSci workspace under fehmTutorial/documentation. **TODO(dustin)** check relevancy of these, consider moving some into Git so we can link to them here.
+* There are also some simple overviews on the HydroSci workspace under `fehmTutorial/documentation`. **TODO(dustin)** check relevancy of these, consider moving some into Git so we can link to them here.
 
 ## Text editor
 Next you will need a proper text editor.
@@ -356,16 +356,55 @@ It is also good practice to also check for the line: `*****Zero Negative Coeffic
 With LaGriT finished, we can use the GMV output (`box.gmv`) to view the mesh. Later, when we’re ready to move on to pre-processing, we’ll use the majority of the remaining files that were written to set up our FEHM simulations.
 
 ## Whirlwind tour of GMV
-There is a GMV manual in the “documentation” folder, but will walk you through some of its basic functionality. Note that GMV works best with a three-button mouse - with only two or one button, you can't implement much of the re-rendering functionality (zoom, pan, spin images). While in the terminal, and ideally in the same directory as the .gmv file, type:
+This will walk you through some of the basic functionality of GMV. For a more complete description, the GMV manual is available on the HydroSci workspace under `fehmTutorial/documentation`. **TODO(dustin):** consider hosting this manual on GitHub and linking to it here.
 
-```zsh
-gmvl &
-```
+A couple of important notes about GMV:
+* GMV works best with a three-button mouse, as all three are used to navigate around the mesh (zoom, pan, spin).
+    * If you're working with a Mac trackpad, you can enable a third button click in the system settings.
+* GMV has a slightly different nomenclature to LaGriT and FEHM.
+    * When GMV says “cells” it is referring to LaGriT’s tetrahedral elements.
+    * When it says “polygons” it is referring to LaGriT’s node-centered cells.
+    * To avoid confusion, we generally stick to LaGriT and FEHM’s definitions for nodes, elements, and cells for most communication.
 
-The “&” is important here because it allows us to continue using the terminal while working in GMV. Once GMV loads, you can use the mouse to select box.gmv, which should load in a few seconds. Once the mesh loads, you can use the left, right, and middle mouse buttons to rotate, zoom, and pan. You should take some time to get used to this, as it is very unlikely that this control scheme will be intuitive to you. 
+### Getting a basic view
+The following opens up GMV, and gives you a view of the outside of your grid with material colors assigned by nodes. The following should give you the tools you need to explore grids and do basic troubleshooting.
 
-The first thing you should do in GMV is to check “Edges” in the Cells panel, then click “Color By” and click “Node Field”. Close the Color By panel and click “Apply” in the Cells panel. This gives you a view of the outside of your grid with material colors assigned by nodes. You can also experiment with turning off “Faces” to see just the tetrahedral mesh, but this can get very cluttered in 3D. I should also mention that GMV has a slightly different nomenclature to LaGriT and FEHM – namely that when GMV says “cells” it is referring to LaGriT’s tetrahedral elements, and when it says “polygons” it is referring to LaGriT’s node-centered cells. This can be confusing, so we generally stick to LaGriT and FEHM’s definitions for nodes, elements, and cells for most of our communication.
+1. Open GMV
 
-To display nodes, click on “Display -> Nodes” in the top menubar. In the Nodes panel, check “Nodes” and “Apply”.  You can also turn on node numbers by checking “Numbers” in the Nodes panel. The nodes are quite small by default, but can be sized-up by going to “Ctrl-2 -> Point Size” in the menubar. Next, you can get nodal information through “Calculate -> Query Data”, and checking “Get Node Data From Screen”. While this is enabled, you cannot rotate, zoom, or pan, but you can use your mouse to get detailed information about each of the nodes you click on – including the distance between the last two clicked nodes. Note that nodes must be turned on for this to work, even if they are left at the small default point size.
+    ```zsh
+    cd ~/FEHM/tutWork/mesh
+    gmvl &
+    ```
 
-Lastly, it is often useful to cut away part of the mesh to see what it going on inside. This can be done with “Ctrl-3 -> Subset -> Nodes, Cells, Tracers”.  With this panel, you can type in (or use sliders) to set the minimum and maximum area to display. There are a number of other useful commands (see the GMV manual for these, or experiment on your own), but these few should get you started.
+    * `&` runs the process in the background, which allows us to continue using the terminal while GMV runs.
+1. Once GMV loads, use the mouse to select `box.gmv`
+1. Take a moment to learn the (unintuitive) controls
+    1. Use left mouse to rotate
+    1. Use right mouse to zoom
+    1. Use middle mouse to pan
+1. Open the `Cells` panel and check `Edges`
+1. Open the `Color By` panel and check `Node Field`
+    1. Close the `Color By` panel
+1. Click `Apply` in the Cells panel
+1. Experiment with turning off “Faces” to see inside the tetrahedral mesh, but this can get very cluttered in 3D so probably best to leave off for now.
+
+### Nodes and Query Data
+Now experiment with turning on node information:
+1. Click on `Display` -> `Nodes` in the top menubar.
+1. In the Nodes panel, check `Nodes` and `Apply`.
+    1. Try turning on node numbers by checking `Numbers` in the Nodes panel.
+        1. Switch them back off if you find this too cluttered.
+1. Click on `Ctrl-2` -> `Point Size` in the menubar.
+    1. Increase the size of the nodes a bit
+
+We can also get information for specific nodes on the screen, lets try:
+1. Click `Calculate` -> `Query Data`
+    1. Check `Get Node Data From Screen`
+1. While this is enabled, click on a few nodes to get detailed information about each.
+    1. Note it also shows the distance between the last two clicked nodes.
+    1. Keep in mind that nodes must be turned on for this to work.
+
+### Cutting away the grid
+We can also cut away part of the mesh to see what is going on inside:
+1. Click `Ctrl-3` -> `Subset` -> `Nodes, Cells, Tracers`
+    1. Inside this panel, use sliders or type to set the minimum and maximum area to display.
