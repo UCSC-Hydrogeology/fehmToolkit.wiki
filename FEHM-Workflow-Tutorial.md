@@ -414,3 +414,26 @@ We can also get information for specific nodes on the screen:
 Cut away part of the mesh to see what is going on inside:
 1. Click `Ctrl-3` -> `Subset` -> `Nodes, Cells, Tracers`
     1. Inside this panel, use sliders or type to set the minimum and maximum area to display.
+
+# III. Preprocessing
+## Overview
+Setting up an FEHM simulation requires the following preprocessing steps to be completed first:
+* Specify initial conditions
+* Specify boundary conditions
+* Assign rock properties
+* Configuring runtime parameters for FEHM
+
+We generally refer to two different types of simulations when we work in FEHM: **conductive** and **coupled**. Conductive simulations are simpler, so we'll start there, but it's good to highlight some of the differences here:
+* Conductive simulations
+    * Solve equations for heat transport only
+    * Ignores fluid flow entirely
+    * Runs much faster than coupled simulations
+    * Useful as an initial test of a new mesh
+    * Provides a baseline to which later simulations can be compared
+    * Results are insensitive to initial conditions
+        * Allows us to do simple things (e.g. assign 2°C everywhere)
+* Coupled simulations
+    * Solve linked heat- and fluid-flow equations simultaneously
+    * Good representations of seafloor flow problems that include both heat and fluid flow
+    * Runs much slower than conductive simulations
+    * Determining initial conditions can be tricky
