@@ -309,7 +309,7 @@ mregion / m_base / r_base
 ```
 
 #### Materials in FEHM
-It is important to remember during mesh generation that only information that FEHM ultimately receives is in terms of nodes, elements, and cells. Since the cell associated with each node extends to the halfway point between it and the next node, boundaries between distinct parts of the model domain (sediment and the aquifer, for instance) are effectively drawn halfway between bordering nodes – not at the exact location of the interface between mregions. For example, if you have two nodes at heights of 10 m and 20 m, placing the border between sediment (top) and aquifer (bottom) mregions at 12 m, 15 m , or 19 m all have identical results: the node at 20 m will be a sediment node and the node at 10 m will be an aquifer node, with the effective interface between their two cells being at 15 m.
+It is important to remember during mesh generation that only information that FEHM ultimately receives is in terms of nodes, elements, and cells. Since the cell associated with each node extends to the halfway point between it and the next node, boundaries between distinct parts of the model domain (sediment and the aquifer, for instance) are effectively drawn halfway between bordering nodes – not at the exact location of the interface between mregions. For example, if you have two nodes at heights of 10m and 20m, placing the border between sediment (top) and aquifer (bottom) mregions at 12m, 15m, or 19m all have identical results: the node at 20m will be a sediment node and the node at 10m will be an aquifer node, with the effective interface between their two cells being at 15m.
 
 ### Cleanup
 The last section handles the material assignments as well as connecting and saving the mesh.
@@ -342,15 +342,18 @@ finish
 ```
 
 ## Running LaGriT
-Now that you know what goes into a LaGriT input file, it’s time to run it. In a terminal, while in the same folder as the .lgi file, feed the input file into LaGriT by typing:
+Now that you know what goes into a LaGriT input file, it’s time to feed the input file into LaGriT:
 
 ```zsh
+cd ~/FEHM/tutWork/mesh
 lagritl < box.lgi
 ```
 
-This will generate a number of files and spit out a lot of information into your terminal screen. If you haven’t edited the file, there shouldn’t be any errors, but it is good practice to look through this output anyway to check for obvious errors. If you prefer to review this in your text editor, the same output that hit your terminal is also saved as a text file called “outx3dgen” in the same folder. Other than checking for obvious errors, I also typically check for a line near the end that says something like: *****Zero Negative Coefficients ******. This refers to the connectivity of the mesh, and should generally not contain negative coefficients; if you see something else here you should reevaluate your grid, clean up your transitions from low resolution to high, and try to fix places where tetrahedra look strange. This is not an exact science, but negative coefficients in your mesh can lead to numerical problems later and should not be ignored.
+This will generate a number of files and dump a lot of information into your terminal. There shouldn’t be any errors, but it is good practice to look through this output anyway to check for obvious errors. If you prefer to review this in your text editor, the same output that hit your terminal is also saved as a text file called `outx3dgen` in the same folder.
 
-With LaGriT finished, we can use the GMV output (box.gmv) to view the mesh. Later, when we’re ready to move on to pre-processing, we’ll use the majority of the remaining files that were written to set up our FEHM simulations.
+It is also good practice to also check for the line: `*****Zero Negative Coefficients ******`. This refers to the connectivity of the mesh, which should generally not contain negative coefficients. If you see something else here you should reevaluate your grid, clean up your transitions from low resolution to high, and try to fix places where tetrahedra look strange. This is not an exact science, but negative coefficients in your mesh can lead to numerical problems later and should not be ignored.
+
+With LaGriT finished, we can use the GMV output (`box.gmv`) to view the mesh. Later, when we’re ready to move on to pre-processing, we’ll use the majority of the remaining files that were written to set up our FEHM simulations.
 
 ## Whirlwind tour of GMV
 There is a GMV manual in the “documentation” folder, but will walk you through some of its basic functionality. Note that GMV works best with a three-button mouse - with only two or one button, you can't implement much of the re-rendering functionality (zoom, pan, spin images). While in the terminal, and ideally in the same directory as the .gmv file, type:
