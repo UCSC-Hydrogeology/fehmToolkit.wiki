@@ -117,7 +117,7 @@ Before `fehmtk` was developed, most of the processing for FEHM simulations was d
 ## Commands and usage
 **TODO(dustin):** review Table 1, probably want to add python, conda, etc.
 
-Table 1 summarizes the commands you can type into terminal, the software they refer to, and which part of the process they’re used for:
+**Table 1.** Software commands and usage
 | Command | Software | Purpose |
 | ------- | -------- | ------- |
 | matlab | MATLAB | Preprocessing, Postprocessing |
@@ -499,3 +499,33 @@ One of the files created is `cond/config.yaml`. This is the main file for contro
 1. Close the file without making changes.
 
 **TODO(dustin):** create `cond_config.yaml` and its coupled counterpart
+
+**Table 2.** Description of FEHM and related file types
+| Name/Extension | Created by | Description |
+| ------- | -------- | ------- |
+| .area | LaGriT | List of external nodes and cross-sectional areas in xyz |
+| _sca_node.avs | FEHM | Scalar output at all nodes, saved infrequently throughout simulation as well as at the beginning and end |
+| _vec_node.avs | FEHM | Vector output at all nodes, saved infrequently throughout simulation as well as at the beginning and end |
+| .chk | FEHM | Confirmation of data and files read at FEHM start |
+| .cond | fehmtk rock_properties | Thermal conductivity by node in xyz |
+| config.yaml | *user* | fehmtk configuration file, specifies how preprocessors operate |
+| .dat | *user* | Main FEHM control file. Used to specify files to read, boundary conditions, output type and frequency, and runtime parameters |
+| .err | FEHM | Save of FEHM console output during runtime |
+| .fehm(n) | LaGriT | List of node numbers and coordinates, followed by element numbers and constituent nodes in each |
+| .files | fehmtk run_from_mesh | List of filenames to be used by FEHM |
+| .fin | FEHM | Temperature, saturation, and pressure output for all nodes, updated whenever .avs output is saved and at end |
+| .flow | fehmtk flow | Flow file for use with FLOW macro, setting depth-dependent hydrostatic boundary condition at mesh top |
+| .gmv | LaGriT | Visualization file for use with GMV or Paraview |
+| .hflx | fehmtk heat_in | Heatflux file for use with HFLX macro, setting heatflow input at mesh bottom |
+| .hist | FEHM | Output at every timestep for nodes specified in .dat file |
+| .iap | fehmtk hydrostat | Initial ambient pressure file, list of hydrostatic pressure by node based on ambient thermal conditions |
+| .ini | fehmtk run_from_run | Temperature, saturation, and pressure initial conditions for all nodes. Format is identical to .fin file |
+| .lgi | *user* | LaGriT input control file, specifies mesh generation |
+| .out | FEHM | Summary output for FEHM simulation behavior |
+| .perm | fehmtk rock_properties | Permeability by node in xyz |
+| .ppor | fehmtk rock_properties | Compressibility by node (scalar) |
+| .rock | fehmtk rock_properties | Grain density, specific heat, and porosity by node |
+| .stor | LaGriT | Node volume and mesh connectivity data for all nodes |
+| .wpi | fehmtk run_from_mesh | Water properties input file, typically a link to NIST table |
+| _material.zone | LaGriT | List of material zones and all constituent nodes; includes materials and any additional specified zones (faults, conduits, etc.) |
+| _outside.zone | LaGriT | List of zones describing external surfaces of the mesh, and all constituent nodes |
