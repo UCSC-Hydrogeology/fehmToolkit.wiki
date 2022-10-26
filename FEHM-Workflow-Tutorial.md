@@ -437,3 +437,65 @@ We generally refer to two different types of simulations when we work in FEHM: *
     * Good representations of seafloor flow problems that include both heat and fluid flow
     * Runs much slower than conductive simulations
     * Determining initial conditions can be tricky
+
+## Setting up a conductive run
+### Fluid properties
+For any FEHM simulations to work, we need to specify the fluid properties over the pressure and temperature ranges relevant to our problem. Since the subseafloor environment is something of a special case, we need to use a lookup table with the right property ranges, derived from NIST property tables. Other lookup tables can be generated for different property ranges, but the group uses a general one that works for most applications.
+
+Since this is a sizable file, each user typically only keeps one copy of this and creates links to it for each new simulation. For now, copy the lookup table to your FEHM directory:
+
+```zsh
+cp /proj/hydrosci_ws/FEHM_ws/fehmTutorial/templates/nist120-1800.out ~/FEHM
+```
+
+### Making a run directory
+1. Start by moving to one folder above our `mesh` directory and ensuring our `fehmtk` environment is active:
+
+    ```zsh
+    cd ~/FEHM/tutWork
+    conda activate fehmtk
+    ```
+
+1. Look at the `help` for the `run_from_mesh` command
+
+    ```zsh
+    fehmtk run_from_mesh --help
+    ```
+
+    * We want to create a new run directory for a conductive run called `cond`, based on the grid we built in `mesh`
+    * Try to work out how we might do that from the help, then move to the next step
+
+1. Call `run_from_mesh`:
+
+    ```zsh
+    fehmtk run_from_mesh mesh cond ../nist120-1800.out --run_root cond
+    ```
+
+This command creates the new directory and copies a number of files from our mesh directory that are necessary to the operation of FEHM. Along the way, these files are renamed to have the same root specified (i.e. `cond.stor`). It also creates a link to the water properties file, and generates a template run configuration file (`config.yaml`, more on this soon).
+
+Have a look at the summary of actions printed to the terminal, and familiarize yoruself with the specific actions the command took. Note that two zones (`top` and `bottom`) were added to the material zones file; this is done by default and will be useful when we set boundary conditions. Also note the `Suggested next steps:` section, we'll be working through each of these shortly. **TODO(dustin):** link to reference documentation for commands, once it exists.
+
+### Using `config.yaml`
+One of the files created is `cond/config.yaml`. This is the main file for controling how `fehmtk` operates for this specific run. It is here that we'll specify details like rock properties and boundary conditions. You will usually need to fill out most of this yourself before continuing, but for now let's just have a quick look before copying over a prefilled file:
+
+1. Open `config.yaml` in your text editor (e.g. `emacs cond/config.yaml`).
+    1. Look at the `files_config` section.
+        * This is how `fehmtk` knows where each of the key files are.
+        * Some of these don't yet exist; `fehmtk` will use these filenames when it writes them.
+    1. Notice the various entries starting with `replace__`.
+        * Each needs to be replaced with real values to be valid.
+        * These provide hints as to the type of data they are expecting (e.g. `str` or `int`).
+1. Now copy over the prefilled version to continue the tutorial:
+
+    ```zsh
+    cd ~/FEHM/tutWork/cond
+    cp /proj/hydrosci_ws/FEHM_ws/fehmTutorial/templates/cond_config.yaml config.yaml
+    ```
+
+1. Open the new file.
+    1. Look through some of the new configuration.
+        * Take a few minutes trying to work out what each section is doing.
+        * The [`fehmtk` readme](https://github.com/UCSC-Hydrogeology/fehmToolkit#configuration) provides details on this file's specification.
+1. Close the file without making changes.
+
+**TODO(dustin):** create `cond_config.yaml` and its coupled counterpart
