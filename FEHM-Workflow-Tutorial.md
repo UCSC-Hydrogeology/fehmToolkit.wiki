@@ -44,7 +44,7 @@ Next you will need a proper text editor.
 * Modern options for use outside the lab workstations include [SublimeText](https://www.sublimetext.com/) or [VS Code](https://code.visualstudio.com/).
 
 ## Core software
-You will need current versions of FEHM, LaGrit, GMV, and the “gofehml3” shell script in your system PATH.
+You will need current versions of FEHM, LaGrit, GMV, and the `gofehml3` shell script in your system PATH.
 
 1. Check with senior members of the lab to ensure that our versions of FEHM and LaGrit are up to date.
     * With you getting started, now is a great time to consider an upgrade.
@@ -105,7 +105,7 @@ Alternatively, specifically if you don’t know what a .cshrc file is, simply co
 cp /proj/hydrosci_ws/FEHM_ws/fehmTutorial/templates/.cshrc ~
 ```
 
-This template .cshrc file also allows you to use MATLAB on the Linux network. If you are not using the template, simply add “addpackage matlab” to your own .cshrc file instead. Once you have all this set up, close and reopen all terminals so that the changes can take effect.
+This template .cshrc file also allows you to use MATLAB on the Linux network. If you are not using the template, simply add `addpackage matlab` to your own .cshrc file instead. Once you have all this set up, close and reopen all terminals so that the changes can take effect.
 ***
 
 ## Commands and usage
@@ -148,7 +148,7 @@ To start, you’ll need to set up a working directory for your FEHM simulations,
     cp /proj/hydrosci_ws/FEHM_ws/fehmTutorial/templates/box.lgi .
     ```
 
-    * Note the “.” at the end of the second line, this means “here”.
+    * Note the `.` at the end of the second line, this means “here”.
     * This command is saying to copy this file (box.lgi) to the current working directory, which is the `mesh` directory.
 
 1. Open your copy of the file in your text editor (e.g. by typing: `emacs box.lgi`).
@@ -157,7 +157,7 @@ To start, you’ll need to set up a working directory for your FEHM simulations,
 ## Anatomy of .lgi files
 It is highly recommended to open up the [LaGriT manual](http://lagrit.lanl.gov/manual.shtml) and use it to look up commands as you go through this section. This is a valuable reference and definitely worth bookmarking as well. The point of looking up commands as you go is to help demystify LaGriT, better understand what each command does, and start learning how you might modify things for your own purpose in the future.
 
-At the top “box.lgi”, you'll find a short comment block describing the mesh, followed by blocks of commands.
+At the top of `box.lgi`, you'll find a short comment block describing the mesh, followed by blocks of commands.
 * This is a good structure to follow; these files are hard to read so any organization goes a long way!
 * Note that empty lines are commented with `*`, this is required and LaGriT will fail without them.
     * This behaves exactly the same as if you typed each line of the file into LaGriT manually.
@@ -321,7 +321,7 @@ The last section handles the material assignments as well as connecting and savi
     * This will *not* add additional nodes to improve the aspect ratio of tets in the grid.
 * `resetpts / itp` searches the mesh and flags interior and exterior nodes
     * This will be crucial for setting boundary conditions as well as some pre- and post-processing.
-* Finally, the two “dump” commands save files for use by FEHM and for GMV.
+* Finally, the two `dump` commands save files for use by FEHM and for GMV.
 
 ```
 * -------
@@ -386,7 +386,7 @@ The following opens up GMV, and gives you a view of the outside of your grid wit
 1. Open the `Color By` panel and check `Node Field`
     1. Close the `Color By` panel
 1. Click `Apply` in the Cells panel
-1. Experiment with turning off “Faces” to see inside the tetrahedral mesh, but this can get very cluttered in 3D so probably best to leave off for now.
+1. Experiment with turning off `Faces` to see inside the tetrahedral mesh, but this can get very cluttered in 3D so probably best to leave off for now.
 
 ### Nodes and Query Data
 Now experiment with turning on node information:
