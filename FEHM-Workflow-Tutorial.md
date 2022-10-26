@@ -4,7 +4,7 @@
 * This tutorial may still be valuable to you if this doesn't perfectly describe you; just be aware that this was written with a specific group in mind, and will therefore make reference to lab-specific issues and practices.
 
 **System type**
-* The core tools required (LaGriT, FEHM, and `fehmtk`) all support Windows, Mac, and Linux, so this tutorial should be mostly possible on all systems (with some tweaks to commands for Winsows users). Note that GMV is only available for Linux, so visualisation steps will need to be skipped.
+* The core tools required (LaGriT, FEHM, and `fehmtk`) all support Windows, Mac, and Linux, so this tutorial should be mostly possible on all systems (with some tweaks to commands for Windows users). Note that GMV is only available for Linux, so visualisation steps will need to be skipped.
 * That said, we recommend that you work directly on one of the lab group's Linux workstations (e.g. `noni`, `mundu`, or `morinda`). These already have much of the required software installed and is also where you'll do most of your FEHM simulations for research.
 
 # Overview
@@ -107,6 +107,12 @@ cp /proj/hydrosci_ws/FEHM_ws/fehmTutorial/templates/.cshrc ~
 
 This template .cshrc file also allows you to use MATLAB on the Linux network. If you are not using the template, simply add `addpackage matlab` to your own .cshrc file instead. Once you have all this set up, close and reopen all terminals so that the changes can take effect.
 ***
+
+## Python setup
+**TODO(dustin):** fill this in with installation instructions for Python, Conda, and `fehmtk`. Should cover the `addpackage` case needed on Linux systems, but also be usable more broadly.
+
+## MATLAB setup
+Before `fehmtk` was developed, most of the processing for FEHM simulations was done in MATLAB. If you need access to these legacy scripts, have a look at the group's [MATLAB Setup Instructions](https://docs.google.com/document/d/1tRGImqU_o8rga1P2xFAAhMv0u1QDgZdscgpCHB6_Kjw/edit?usp=sharing).
 
 ## Commands and usage
 **TODO(dustin):** review Table 1, probably want to add python, conda, etc.
