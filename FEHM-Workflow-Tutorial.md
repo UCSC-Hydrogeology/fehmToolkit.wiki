@@ -529,3 +529,6 @@ One of the files created is `cond/config.yaml`. This is the main file for contro
 | .wpi | fehmtk&nbsp;run_from_mesh | Water properties input file, typically a link to NIST table |
 | _material.zone | LaGriT | List of material zones and all constituent nodes; includes materials and any additional specified zones (faults, conduits, etc.) |
 | _outside.zone | LaGriT | List of zones describing external surfaces of the mesh, and all constituent nodes |
+
+### Boundary conditions
+**TODO(dustin):** Start with opening input file template, seeing sections to update, then copy over filled version. Explain that BCs are ultimately defined here, but complex ones can reference external files. Mention we'll go over in more detail later, focus is currently on BCs, refer to anatomy of input file section for more detail. Point out top boundary condition, then file reference for bottom. Separate section for generating .hflx file referenced.
