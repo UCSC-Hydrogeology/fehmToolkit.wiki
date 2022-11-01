@@ -497,7 +497,8 @@ One of the files created is `cond/config.yaml`. This is the main file for contro
 
 **TODO(dustin):** create `cond_config.yaml` and its coupled counterpart
 
-**Table 2.** Description of FEHM and related file types
+## File types
+**Table 2.** FEHM and related file types
 | Name/Extension | Created by | Description |
 | ------- | -------- | ------- |
 | .area | LaGriT | List of external nodes and cross-sectional areas in xyz |
