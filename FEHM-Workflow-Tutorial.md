@@ -597,7 +597,7 @@ The next statement, `hflx`, sets the heat-flow boundary conditions for the simul
 Lastly, the FEHM control file must always end with `stop`, followed by a blank line. This final line is important, and omitting it can cause FEHM to fail to run or throw a segmentation fault. This is a pretty striking example of a more general truth: FEHM and LaGriT are quite fickle about format. When you start doing your own work in these programs, I highly recommend that you test any edits you make to these template files frequently. If you make small changes and check them each time, you will be much more likely to identify what is causing the problem.
 
 # IV. Simulation
-## Running a conductive simulation
+## Running your first simulation
 With all of the preprocessing done, and the FEHM input file set up correctly, running the simulation is fairly straightforward:
 
 ```zsh
@@ -605,7 +605,10 @@ cd ~/FEHM/tutWork/cond
 gofehml3
 ```
 
-The `gofehml3` command refers to a shell script that we copied to your `~/bin` directory during [Software setup](#software-setup), which allows FEHM to run in the background. The most important part of this is that it means that you can log out or sign off (if accessing the Linux network remotely) and FEHM will continue to run. To check if it is, in fact, running, you can use the `top` command:
+The `gofehml3` command refers to a shell script that we copied to your `~/bin` directory during [Software setup](#software-setup), which allows FEHM to run in the background. The most important part of this is that it means that you can log out or sign off (if accessing the Linux network remotely) and FEHM will continue to run.
+
+### Monitoring processes with `top`
+To check if your run is still running, use the `top` command:
 
 ```zsh
 top
@@ -613,6 +616,7 @@ top
 
 This opens up an auto-updating view of processes that are running on the current machine. One of them should say `fehm` and have your user name associated with it. Note the `PID` next to it; this is a unique process ID for referencing this particular FEHM run. It is a good idea to keep a running log of each run you start, including at the very least the PID, the run directory, and the machine it is running on. This will become crucial later on when you run many simulations at a time. If for any reason you need to stop a process, simply type `kill PID` in the terminal; but let’s let this run finish. To get out of `top`, simply hit `ctrl-c`. The whole simulation will likely take only about a minute, so don’t be concerned if the process stops on its own.
 
+### Monitoring FEHM output
 The first way to monitor your run as it goes is to open up the output file that FEHM creates in the run directory (`cond.out` in this case). This is a summary of the run that will update every 10 timesteps by default (set by the `time` macro), and includes basic info on simulation time and each of the nodes we specified to monitor via the `node` macro. A similar file, `fehmn.err`, is largely a more verbose version of the same thing, but can be useful when something goes wrong. Have a look at each of these files now.
 
 Another useful file is the history file (`cond.hist` in this case), which contains a running log of time as well as pressure and temperature for each of the monitored nodes at every timestep. The format of this file makes it somewhat difficult to parse by eye, but you can use `fehmtk history` to generate plots of the data:
@@ -622,3 +626,6 @@ fehmtk history ~/FEHM/tutWork/cond/config.yaml
 ```
 
 Wait until the simulation finishes before proceeding. You can check this through the history file, or by looking for the very clear banner that FEHM places at the end of the `.out` and `.err` files including an end date and time – when this appears you know you’re done. The key outputs from a finished run are the restart (or `.fin`) file, and the contour output (or `.avs`) files; see [Table 2](#file-types) for details.
+
+## Running additional simulations
+TODO
