@@ -531,9 +531,10 @@ One of the files created is `cond/config.yaml`. This is the main file for contro
 | _outside.zone | LaGriT | List of zones describing external surfaces of the mesh, and all constituent nodes |
 
 ### Boundary conditions
-In FEHM, the default boundary condition is closed to heat and fluid flow. That is, if you do nothing at all, the boundaries of the model domain will not allow any heat or fluid to pass into or out of the model. This is exactly how we want to set up the side boundaries of our box, so that part is done already! Since we’re starting with a conductive (heat-flow only) simulation, the only two boundary conditions left to set are heat flow on the top and bottom of the domain.
+In FEHM, the default boundary condition is closed to heat and fluid flow. That is, if you do nothing at all, the boundaries of the model domain will not allow any heat or fluid to pass into or out of the model. This is exactly how we want to set up the side boundaries of our box, so that part is done already! Since we’re starting with a conductive (heat-flow only) simulation, the only two boundary conditions left to set are heat flow on the top and bottom of the domain. Boundary conditions are always defined in the FEHM input (or `.dat`) file, though in more complex cases we refer to a separate file for the details.
 
-Boundary conditions are always defined in the FEHM input (or `.dat`) file, though in more complex cases we refer to a separate file for the details. We'll start with a simple **Diriclet** (constant value) boundary condition: 2°C across the entire top boundary. Since this is relatively straightforward, we can prescribe the boundary condition directly in FEHM’s input (.dat) file. We'll set this boundary later (see [Configure FEHM input](#configure-fehm-input)), but for now let's just try to understand how we would set a heat flux boundary condition:
+#### Dirichlet (constant value) top boundary
+We'll start with a simple **Dirichlet** (constant value) boundary condition: 2°C across the entire top boundary. Since this is relatively straightforward, we can prescribe the boundary condition directly in FEHM’s input (.dat) file. We'll set this boundary later (see [Configure FEHM input](#configure-fehm-input)), but for now let's just try to understand how we would set a heat flux boundary condition:
 
 ```
 hflx
@@ -543,17 +544,26 @@ hflx
 
 The first line starts the “hflx macro”, which continues until it is ended with a 0. Between these, can make any number of assignments to nodes or zones. In this case, a single line is enough, which specifies that Zone 4 is to be set to 2.0°C. Zone numbers were determined earlier during our work with LaGrit, by the order that we defined `mregions` (sediment, aquifer, then basement). Zones 4 and 5 were added later when we ran `fehmtk run_from_mesh`. Zones can overlap, each node can be a member of more than one zone, and all of this information is managed in the `cond_material.zone` file.
 
-The bottom of the model domain will follow a **Neumann** (constant rate) boundary condition, but we’ll need to specify the rate of heat input individually for each node. Thankfully, we have a command (`fehmtk heat_in`) which assigns heat input to the bottom boundary as a function of node coordinates. This command uses configuration specified in the `config.yaml` file under `heat_flux_config`, we reviewed this file in general earlier but it's worth opening it up again and having a look at this part specifically (e.g. `emacs ~/FEHM/tutWork/cond/config.yaml`). In this case, the `heat_flux_model` used is for `crustal_age`, which assumes a lithospheric cooling curve to determine heat input as a function of x (one of the horizontal dimensions in our mesh). Let's run it now:
+#### Neumann (constant rate) bottom boundary
+The bottom of the model domain will follow a **Neumann** (constant rate) boundary condition, but we’ll need to specify the rate of heat input individually for each node.
 
+We have a command (`fehmtk heat_in`) which assigns heat input to the bottom boundary as a function of node coordinates. This command uses configuration specified in the `config.yaml` file under `heat_flux_config`; we reviewed this file in general earlier but it's worth opening it up again and having a look at this part specifically (e.g. `emacs ~/FEHM/tutWork/cond/config.yaml`). In this case, the `heat_flux_model` used is for `crustal_age`, which assumes a lithospheric cooling curve to determine heat input as a function of x (one of the horizontal dimensions in our mesh). Heat flux models are defined [here](https://github.com/UCSC-Hydrogeology/fehmToolkit/blob/master/fehmtk/preprocessors/heat_flux_models.py
+) with documentation in-line.
+
+Once you're happy with the configuration, run the command:
 ```zsh
-cd ~/FEHM/tutWork/cond
-fehmtk heat_in config.yaml
+fehmtk heat_in ~/FEHM/tutWork/cond/config.yaml
 ```
 
-This command will use our configuration, along with grid files, to generate a `.hflx` file for FEHM to use, including a node-by-node prescription of heat input in megawatts. We still need to reference this file in the main FEHM input file for it to be used, but we'll come back to this later.
+This will generate a `.hflx` file for FEHM to use, including a node-by-node prescription of heat input in megawatts. We still need to reference this file in the main FEHM input file for it to be used, but we'll come back to this later.
 
 ### Rock properties
-**TODO(dustin):** Copy existing content.
+Next, we assign rock properties to nodes in our mesh through use of the `fehmtk rock_properties` command. This will use configuration found in the `config.yaml` file under `rock_properties_config` to generate `.cond`, `.perm`, `.ppor`, and `.rock` files (described in Table 2). Open up the file and take a moment to look through this section again before continuing (e.g. `emacs ~/FEHM/tutWork/cond/config.yaml &`). Rock property models are defined [here](https://github.com/UCSC-Hydrogeology/fehmToolkit/tree/main/fehmtk/property_models) with documentation in-line.
+
+Once you're happy with the configuration, run the command:
+```zsh
+fehmtk rock_properties ~/FEHM/tutWork/cond/config.yaml
+```
 
 ### Configure FEHM input
 **TODO(dustin):** Start with opening input file template, seeing sections to update, then copy over filled version. Point out BCs and property assignments, mention files on their own do nothing without reference here. Move "anatomy of simulation" discussion here, or as a separate section.
