@@ -416,7 +416,6 @@ Cut away part of the mesh to see what is going on inside:
     1. Inside this panel, use sliders or type to set the minimum and maximum area to display.
 
 # III. Preprocessing
-## Overview
 Setting up an FEHM simulation requires the following preprocessing steps to be completed first:
 * Specify initial conditions
 * Specify boundary conditions
@@ -438,8 +437,7 @@ We generally refer to two different types of simulations when we work in FEHM: *
     * Runs much slower than conductive simulations
     * Determining initial conditions can be tricky
 
-## Setting up a conductive run
-### Fluid properties
+## Fluid properties
 For any FEHM simulations to work, we need to specify the fluid properties over the pressure and temperature ranges relevant to our problem. Since the subseafloor environment is something of a special case, we need to use a lookup table with the right property ranges, derived from NIST property tables. Other lookup tables can be generated for different property ranges, but the group uses a general one that works for most applications.
 
 Since this is a sizable file, each user typically only keeps one copy of this and creates links to it for each new simulation. For now, copy the lookup table to your FEHM directory:
@@ -448,7 +446,7 @@ Since this is a sizable file, each user typically only keeps one copy of this an
 cp /proj/hydrosci_ws/FEHM_ws/fehmTutorial/templates/nist120-1800.out ~/FEHM
 ```
 
-### Making a run directory
+## Making a run directory
 1. Start by moving to one folder above our `mesh` directory and ensuring our `fehmtk` environment is active:
 
     ```zsh
@@ -475,7 +473,7 @@ This command creates the new directory and copies a number of files from our mes
 
 Have a look at the summary of actions printed to the terminal, and familiarize yoruself with the specific actions the command took. Note that two zones (`top` and `bottom`) were added to the material zones file; this is done by default and will be useful when we set boundary conditions. Also note the `Suggested next steps:` section, we'll be working through each of these shortly. **TODO(dustin):** link to reference documentation for commands, once it exists.
 
-### Using `config.yaml`
+## Using `config.yaml`
 One of the files created is `cond/config.yaml`. This is the main file for controling how `fehmtk` operates for this specific run. It is here that we'll specify details like rock properties and boundary conditions. You will usually need to fill out most of this yourself before continuing, but for now let's just have a quick look before copying over a prefilled file:
 
 1. Open `config.yaml` in your text editor (e.g. `emacs cond/config.yaml`).
@@ -529,10 +527,10 @@ One of the files created is `cond/config.yaml`. This is the main file for contro
 | _material.zone | LaGriT | List of material zones and all constituent nodes; includes materials and any additional specified zones (faults, conduits, etc.) |
 | _outside.zone | LaGriT | List of zones describing external surfaces of the mesh, and all constituent nodes |
 
-### Boundary conditions
+## Boundary conditions
 In FEHM, the default boundary condition is closed to heat and fluid flow. That is, if you do nothing at all, the boundaries of the model domain will not allow any heat or fluid to pass into or out of the model. This is exactly how we want to set up the side boundaries of our box, so that part is done already! Since we’re starting with a conductive (heat-flow only) simulation, the only two boundary conditions left to set are heat flow on the top and bottom of the domain. Boundary conditions are always defined in the FEHM input (or `.dat`) file, though in more complex cases we refer to a separate file for the details.
 
-#### Dirichlet (constant value) top boundary
+### Dirichlet (constant value) top boundary
 We'll start with a simple **Dirichlet** (constant value) boundary condition: 2°C across the entire top boundary. Since this is relatively straightforward, we can prescribe the boundary condition directly in FEHM’s input (.dat) file. We'll set this boundary later (see [Configure FEHM input](#configure-fehm-input)), but for now let's just try to understand how we would set a heat flux boundary condition:
 
 ```
@@ -543,7 +541,7 @@ hflx
 
 The first line starts the “hflx macro”, which continues until it is ended with a 0. Between these, can make any number of assignments to nodes or zones. In this case, a single line is enough, which specifies that Zone 4 is to be set to 2.0°C. Zone numbers were determined earlier during our work with LaGrit, by the order that we defined `mregions` (sediment, aquifer, then basement). Zones 4 and 5 were added later when we ran `fehmtk run_from_mesh`. Zones can overlap, each node can be a member of more than one zone, and all of this information is managed in the `cond_material.zone` file.
 
-#### Neumann (constant rate) bottom boundary
+### Neumann (constant rate) bottom boundary
 The bottom of the model domain will follow a **Neumann** (constant rate) boundary condition, but we’ll need to specify the rate of heat input individually for each node.
 
 We have a command (`fehmtk heat_in`) which assigns heat input to the bottom boundary as a function of node coordinates. This command uses configuration specified in the `config.yaml` file under `heat_flux_config`; we reviewed this file in general earlier but it's worth opening it up again and having a look at this part specifically (e.g. `emacs ~/FEHM/tutWork/cond/config.yaml`). In this case, the `heat_flux_model` used is for `crustal_age`, which assumes a lithospheric cooling curve to determine heat input as a function of x (one of the horizontal dimensions in our mesh). Heat flux models are defined [here](https://github.com/UCSC-Hydrogeology/fehmToolkit/blob/master/fehmtk/preprocessors/heat_flux_models.py
@@ -556,7 +554,7 @@ fehmtk heat_in ~/FEHM/tutWork/cond/config.yaml
 
 This will generate a `.hflx` file for FEHM to use, including a node-by-node prescription of heat input in megawatts. We still need to reference this file in the main FEHM input file for it to be used, but we'll come back to this later.
 
-### Rock properties
+## Rock properties
 Next, we assign rock properties to nodes in our mesh through use of the `fehmtk rock_properties` command. This will use configuration found in the `config.yaml` file under `rock_properties_config` to generate `.cond`, `.perm`, `.ppor`, and `.rock` files (described in Table 2). Open up the file and take a moment to look through this section again before continuing (e.g. `emacs ~/FEHM/tutWork/cond/config.yaml &`). Rock property models are defined [here](https://github.com/UCSC-Hydrogeology/fehmToolkit/tree/main/fehmtk/property_models) with documentation in-line.
 
 Once you're happy with the configuration, run the command:
@@ -564,7 +562,7 @@ Once you're happy with the configuration, run the command:
 fehmtk rock_properties ~/FEHM/tutWork/cond/config.yaml
 ```
 
-### Configure FEHM input
+## Configure FEHM input
 The main file used to specify how our FEHM simulation will proceed is the FEHM input (or `.dat) file. A simple template was generated earlier when we created our conductive run directory, open it up now to have a look (e.g. `emacs ~/FEHM/tutWork/cond/cond.dat &`). In this file you can see an overall description, followed by a number of named commands known as **macros** or **control statements**. Each of these are used to specify the behaviour of different aspects of the simulation. The file names here have been populated to match the file references found in `config.yaml`.
 
 Note that many of the macros currently contain comments; it is up to the user to replace these with real configuration and add any additional macros required to define your simulation. For this tutorial, we'll copy over a prefilled version instead:
@@ -575,24 +573,24 @@ Note that many of the macros currently contain comments; it is up to the user to
 cp /proj/hydrosci_ws/FEHM_ws/fehmTutorial/templates/cond.dat ~/FEHM/tutWork/cond/
 ```
 
-#### Anatomy of FEHM input (`.dat`) files
+### Anatomy of FEHM input (`.dat`) files
 Open the new `.dat` file in a text editor (e.g. `emacs ~/FEHM/tutWork/cond/cond.dat &`) so we can go over some of the macros found there. Note that macros can be called more than once, with cumulative effect (as is done with `node` and `hflx`). **TODO(dustin):** amend .dat fixture to include multiple node references.
 
 At this point, it’s probably a good idea to familiarize yourself with FEHMs user manual, which you can find in the “documentation” folder of the tutorial files. Once you open this up, search for `“control statement cont”` (in quotes), and you’ll find a verbose description of the syntax and usage for the first macro we'll enocunter. As we proceed, you should take a moment to look up each macro as they come up. **TODO(dustin):** move reference documents to a better place.
 
-##### Control statement `cont`
+#### Control statement `cont`
 The `cont` macro creates AVS-formatted “contour files”, which are saves of the simulation state for all nodes at infrequent intervals. At a minimum, you should specify temperature, pressure, and velocity, though a number of other useful outputs are available as well. Since these files can be quite large, it is best to aim for at most 10-20 of these to be saved during the entire simulation (unless you are planning to build an animation). The save interval is specified at the top, and is currently set to save every 10,000 time steps (the maximum allowed for this simulation), and to create an additional save after 10 million years of simulation time – ensuring that we’ll get 10 contour outputs over the duration of this simulation, plus one for the initial state.
 
-##### Control statements `sol` and `node`
+#### Control statements `sol` and `node`
 Next is the `sol` statement, which specifies the type of solution required and designates this example as a conductive simulation. Beyond this is the “node” control statement, which specifies which nodes will be monitored at every time step (temperature and pressures for these will be recorded in the `.out` and `.hist` files). You can locate relevant node numbers visually in GMV or by exploring the grid with `fehmtk` in interactive mode. **TODO(dustin):** create and link to instructions on how to do this.
 
-##### Control statements `time` and `ctrl`
+#### Control statements `time` and `ctrl`
 The `time` macro specifies the duration of the simulation (100 million years in this case), the initial timestep (typically quite small, to ensure stability) and the maximum number of time-steps allowed. After this is the `ctrl` macro, which specifies the parameters for and type of solver, the number of dimensions, and the direction of gravity. This macro also sets the maximum timestep and how rapidly timesteps are allowed to grow; make a note that these reside counterintuitively within `ctrl` rather than `time. Thankfully, most of the parameters in this file are fairly well-calibrated for our use, so many simulation only require altering the two options related to timesteps.
 
-##### Initial and boundary conditions (`init`, `hflx`, etc.)
+#### Initial and boundary conditions (`init`, `hflx`, etc.)
 The initial conditions are set with the `init` statement, in this case specifying uniform 2°C temperatures and 25 MPa everywhere in the domain. After this are a number of control statements that specify the material properties throughout the mesh: `perm`, `rock`, `cond`, and `ppor`. Note that these refer to files that we created earlier with `fehmtk rock_properties`. Note that the lines in this file are what actually set these properties, though the details for each is referenced from a separate file.
 
 The next statement, `hflx`, sets the heat-flow boundary conditions for the simulation. We use two separate calls of the same control statement, once to set the top boundary condition and once to set the bottom. The first case is simple enough to write directly in the control file, and matches what was discussed earlier in [Boundary conditions](#boundary-conditions). The second boundary condition is more complex, so it references the file we generated earlier in a similar way to that used for rock properties.
 
-##### Wrapping up
+#### Wrapping up
 Lastly, the FEHM control file must always end with `stop`, followed by a blank line. This final line is important, and omitting it can cause FEHM to fail to run or throw a segmentation fault. This is a pretty striking example of a more general truth: FEHM and LaGriT are quite fickle about format. When you start doing your own work in these programs, I highly recommend that you test any edits you make to these template files frequently. If you make small changes and check them each time, you will be much more likely to identify what is causing the problem.
