@@ -724,9 +724,9 @@ We need to make a number of changes to the FEHM input file in order to convert i
         * `2.0` -> `1.1`
     * Reduce the maximum time step size (last number on the fifth line):
         * `365e5` -> `200000`
-1. Change the last number on the first line in the `cont` macro:
-    * `365e7` -> `365e4`
-    * This reduces the interval between contour output (`.avs`) in line with the shorter run
+1. Reduce the interval between contour output (`.avs`) in the `cont` macro:
+    * This is the last number on the first line:
+        * `365e7` -> `365e4`
 1. If you are unsure about any of these changes, check what you have against the prefilled template at (**TODO(dustin):** create and link template)
 1. Save the file
 
