@@ -636,7 +636,7 @@ Wait until the simulation finishes before proceeding. You can check this through
 ## Running additional simulations
 We often want to start additional runs based on the results of previous ones. This can be done as a way to simply continue the previous simulation, or to experiment with other rock properties or boundary conditions with the benefit of a previously established dynamic steady-state. These are often called "restart" simulations, regardless of whether any changes are made to the run configuration.
 
-### Setting up a "restart" simulation
+### Setting up a restart simulation
 We will be setting up a restart based on our previous output, and will be converting the conductive solution into initial conditions coupled simulation to treat both heat and fluid flow.
 
 It is important to note that the conductive simulation did not use pressure at all. So, while the output files (`.fin`, `.avs`) include pressure information, you should remember that these numbers are not meaningful. Instead, we should use a hydrostatic pressure state that is consistent with the temperature values we just determined. Arriving at these hydrostatic conditions is usually a multi-step process (described here **TODO(dustin):** link HOWTO), but for this tutorial we will copy over a prefilled initial state instead.
@@ -715,12 +715,15 @@ We need to make a number of changes to the FEHM input file in order to convert i
     ```
 
     * This sets the constant pressure top boundary condition that we configured earlier.
-1. Change the second number in the `time` macro:
-    * `365e8` -> `365e5`
-    * This reduces the total simulation time, which is typical for coupled runs.
-1. Change the last number on the fifth line in the `ctrl` macro:
-    * `365e5` -> `200000`
-    * This reduces the maximum time step size to something more fitting for a shorter run
+1. Reduce the total simulation time in the `time` macro:
+    * This is the second number on the first line:
+        * `365e8` -> `365e5`
+    * Shorter simulation times are typical of coupled runs, which take significantly longer in real-time to run.
+1. Alter the timing details in the `ctrl` macro:
+    * Reduce the timestep multiplier (second number on the fifth line):
+        * `2.0` -> `1.1`
+    * Reduce the maximum time step size (last number on the fifth line):
+        * `365e5` -> `200000`
 1. Change the last number on the first line in the `cont` macro:
     * `365e7` -> `365e4`
     * This reduces the interval between contour output (`.avs`) in line with the shorter run
@@ -728,3 +731,13 @@ We need to make a number of changes to the FEHM input file in order to convert i
 1. Save the file
 
 That's it! The run is now fully configured and set to perform a coupled simulation.
+
+### Running our coupled restart simulation
+Once the setup is complete, initiating the simulation is exactly the same as it was for our previous run:
+
+```zsh
+    cd ~/FEHM/tutWork/p15
+    gofehml3
+```
+
+You can track the simulation as described above ([Monitoring processes with `top`](#monitoring-processes-with-top), [Monitoring FEHM output](#monitoring-fehm-output)). This is a relatively simple setup, and should run to completion in 5-10 minutes.
