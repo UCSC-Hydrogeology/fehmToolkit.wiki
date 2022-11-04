@@ -741,3 +741,26 @@ Once the setup is complete, initiating the simulation is exactly the same as it 
 ```
 
 You can track the simulation as described above ([Monitoring processes with `top`](#monitoring-processes-with-top), [Monitoring FEHM output](#monitoring-fehm-output)). This is a relatively simple setup, and should run to completion in 5-10 minutes.
+
+# V. Post-processing
+## Summarizing a simulation with `fehmtk`
+### The `history` command
+TODO
+
+### The `summary` command
+TODO
+
+### The `compare` command
+TODO
+
+### Qout/plotT?
+TODO - are we implementing these?
+
+### Heatout?
+TODO - are we implementing this?
+
+## Interactive analysis with `fehmtk`
+**TODO(dustin):** write guide on this
+
+## 3D visualization
+Simulation output, whether rock properties or temperature/pressure fields, are best visualised in dedicated tools for this purpose. GMV and ParaView are two such tools, both of which are accessible in the lab. We used GMV earlier during grid building, but can also read in properly formatted simulation output for display. ParaView is a more powerful tool, including better control, a nicer display, and functionality for things like partial transparency and movies. Unfortunately, preparing a simulation for display in ParaView is somewhat more time-consuming, and the program itself has a significant learning-curve. Speak with a senior member of the lab to get an idea on how to get started with 3D visualization.
