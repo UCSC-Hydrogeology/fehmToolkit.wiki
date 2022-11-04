@@ -705,7 +705,7 @@ We need to make a number of changes to the FEHM input file in order to convert i
     * The first number (`5`) tells FEHM to use the NIST lookup table for water properties.
     * The rest are not used when using a lookup table, but we tend to fill them in with sensible values anyway.
 1. Remove the call to the `init` macro completely.
-    * FEHM will default to using the initial conditions specified in `config.yaml` and `fehmn.files` (`p15.ini`), which we set up earlier.
+    * FEHM will default to using the initial conditions specified in `config.yaml` and `fehmn.files`, which we set up earlier as `p15.ini`.
 1. Add a call to the `flow` macro:
 
     ```
@@ -715,11 +715,14 @@ We need to make a number of changes to the FEHM input file in order to convert i
     ```
 
     * This sets the constant pressure top boundary condition that we configured earlier.
-1. Change the second number in the `time` macro: `365e8` -> `365e5`
+1. Change the second number in the `time` macro:
+    * `365e8` -> `365e5`
     * This reduces the total simulation time, which is typical for coupled runs.
-1. Change the last number on the fifth line in the `ctrl` macro: `365e5` -> `200000`
+1. Change the last number on the fifth line in the `ctrl` macro:
+    * `365e5` -> `200000`
     * This reduces the maximum time step size to something more fitting for a shorter run
-1. Change the last number on the first line in the `cont` macro: `365e7` -> `365e4`
+1. Change the last number on the first line in the `cont` macro:
+    * `365e7` -> `365e4`
     * This reduces the interval between contour output (`.avs`) in line with the shorter run
 1. If you are unsure about any of these changes, check what you have against the prefilled template at (**TODO(dustin):** create and link template)
 1. Save the file
