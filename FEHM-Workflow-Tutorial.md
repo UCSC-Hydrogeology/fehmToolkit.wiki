@@ -454,7 +454,13 @@ cp /proj/hydrosci_ws/FEHM_ws/fehmTutorial/templates/nist120-1800.out ~/FEHM
     conda activate fehmtk
     ```
 
-1. Look at the `help` for the `run_from_mesh` command
+1. Have a look at which commands are available under `fehmtk`:
+
+    ```zsh
+    fehmtk --help
+    ```
+
+1. Look at the `help` for the `run_from_mesh` command:
 
     ```zsh
     fehmtk run_from_mesh --help
@@ -628,4 +634,52 @@ fehmtk history ~/FEHM/tutWork/cond/config.yaml
 Wait until the simulation finishes before proceeding. You can check this through the history file, or by looking for the very clear banner that FEHM places at the end of the `.out` and `.err` files including an end date and time – when this appears you know you’re done. The key outputs from a finished run are the restart (or `.fin`) file, and the contour output (or `.avs`) files; see [Table 2](#file-types) for details.
 
 ## Running additional simulations
+We often want to start additional runs based on the results of previous ones. This can be done as a way to simply continue the previous simulation, or to experiment with other rock properties or boundary conditions with the benefit of a previously established dynamic steady-state. These are often called "restart" simulations, regardless of whether any changes are made to the run configuration.
+
+### Setting up a "restart" simulation
+We will be setting up a restart based on our previous output, and will be converting the conductive solution into initial conditions coupled simulation to treat both heat and fluid flow.
+
+It is important to note that the conductive simulation did not use pressure at all. So, while the output files (`.fin`, `.avs`) include pressure information, you should remember that these numbers are not meaningful. Instead, we should use a hydrostatic pressure state that is consistent with the temperature values we just determined. Arriving at these hydrostatic conditions is usually a multi-step process (described here **TODO(dustin):** link HOWTO), but for this tutorial we will copy over a prefilled initial state instead.
+
+1. Create a new directory from a previous run:
+
+    ```zsh
+    cd ~/FEHM/tutWork
+    fehmtk run_from_run cond/config.yaml p15 --run_root p15
+    ```
+
+1. Copy over the prefilled initial state (tutorial only)
+
+    ```zsh
+    cp /proj/hydrosci_ws/FEHM_ws/fehmTutorial/templates/p15.ini ~/FEHM/tutWork/p15/p15.ini
+    ```
+
+After the conductive run, we typically choose more descriptive folder names; in this case “p15” to indicate a permeability of $10^{-15} m^2$ in the aquifer layer. Note that this command also copies over existing rock property and boundary condition files (.rock, .perm, .hflx, etc.), so we only need to regenerate those if we want something to change.
+
+#### Fluid flow boundary conditions
+Since this is a coupled model, we need to set the fluid flow boundary conditions. For this example, we'll do this for the top of the model domain, leaving the others implicitly as no-flow boundaries. We do this by using `fehmtk flow`, which sets the initial pressure of specific nodes according to the configuration. This is especially convenient when we have sloped surfaces on the top boundary, which may require different pressures, but also works for simpler cases.
+
+1. Open the configuration file for the new run (e.g. `emacs ~/FEHM/tutWork/p15/config.yaml`)
+1. Add the following block to the end of config:
+    ```yaml
+    boundaries_config:
+      flow_configs:
+      - boundary_model:
+          kind: 'open_flow'
+          params:
+            input_fluid_temp_degC: 2
+            aiped_to_volume_ratio: 1.0e-08
+        outside_zones: ['top']
+    ```
+
+    * This sets all nodes on the top of the mesh to a constant pressure (Diriclet) boundary condition.
+    * The parameteters control the temperature and rate of fluid injection used to maintain the pressure.
+1. Save the file.
+1. Generate the flow file to enforce our boundary condition:
+
+    ```zsh
+    fehmtk flow ~/FEHM/tutWork/p15/config.yaml
+    ```
+
+#### FEHM input changes
 TODO
