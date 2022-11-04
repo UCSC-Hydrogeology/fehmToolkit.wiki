@@ -744,6 +744,8 @@ You can track the simulation as described above ([Monitoring processes with `top
 
 # V. Post-processing
 ## Summarizing a simulation with `fehmtk`
+**NOTE** can fill these in here for now, but might consider a wiki page for commands more generally, following software documentation formatting.
+
 ### The `history` command
 TODO
 
