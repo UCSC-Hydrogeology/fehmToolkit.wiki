@@ -574,7 +574,7 @@ The main file used to specify how our FEHM simulation will proceed is the FEHM i
 
 Note that many of the macros currently contain comments; it is up to the user to replace these with real configuration and add any additional macros required to define your simulation. For this tutorial, we'll copy over a prefilled version instead:
 
-**TODO(dustin):** check on this template, consider moving it into git
+**TODO(dustin):** create this template, consider moving it into git
 
 ```zsh
 cp /proj/hydrosci_ws/FEHM_ws/fehmTutorial/templates/cond.dat ~/FEHM/tutWork/cond/
@@ -674,7 +674,7 @@ Since this is a coupled model, we need to set the fluid flow boundary conditions
 
     * This sets all nodes on the top of the mesh to a constant pressure (Diriclet) boundary condition.
     * The parameteters control the temperature and rate of fluid injection used to maintain the pressure.
-1. Save the file.
+1. Save the file
 1. Generate the flow file to enforce our boundary condition:
 
     ```zsh
@@ -682,4 +682,46 @@ Since this is a coupled model, we need to set the fluid flow boundary conditions
     ```
 
 #### FEHM input changes
-TODO
+We need to make a number of changes to the FEHM input file in order to convert it to a coupled run. There a quite a few, but it's worth going through the exercise of altering this file yourself. Follow along by looking up each macro in the FEHM user manual (TODO link), this will help to better understand the changes you are making.
+
+1. Open the FEHM input file for the new run (e.g. `emacs ~/FEHM/tutWork/p15/p15.dat`)
+1. Update the `sol` (solution) macro to read:
+
+    ```
+    sol
+    1    -1
+    ```
+
+    * This is the main switch to enable a coupled solution
+1. Add a call to the `eos` (equation of state) macro:
+
+    ```
+    eos
+    5  0  0
+    21.  50.  997.   0.0   -0.45  0.23   0.0  4.2e-03  5.5e-04  0. 0.
+    0.1  20.  1.29   0.     0.    2.5   0.     0.1     2.e-4   0. 0.
+    ```
+
+    * The first number (`5`) tells FEHM to use the NIST lookup table for water properties.
+    * The rest are not used when using a lookup table, but we tend to fill them in with sensible values anyway.
+1. Remove the call to the `init` macro completely.
+    * FEHM will default to using the initial conditions specified in `config.yaml` and `fehmn.files` (`p15.ini`), which we set up earlier.
+1. Add a call to the `flow` macro:
+
+    ```
+    flow
+    file
+    p15.flow
+    ```
+
+    * This sets the constant pressure top boundary condition that we configured earlier.
+1. Change the second number in the `time` macro: `365e8` -> `365e5`
+    * This reduces the total simulation time, which is typical for coupled runs.
+1. Change the last number on the fifth line in the `ctrl` macro: `365e5` -> `200000`
+    * This reduces the maximum time step size to something more fitting for a shorter run
+1. Change the last number on the first line in the `cont` macro: `365e7` -> `365e4`
+    * This reduces the interval between contour output (`.avs`) in line with the shorter run
+1. If you are unsure about any of these changes, check what you have against the prefilled template at (**TODO(dustin):** create and link template)
+1. Save the file
+
+That's it! The run is now fully configured and set to perform a coupled simulation.
