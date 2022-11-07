@@ -32,7 +32,9 @@ To begin, you will need a basic working knowledge of the terminal in Mac/Linux s
         * Basic navigation (`cd`, `ls`, `~`, `..`, `.`)
         * File manipulation (`mv`, `cp`, `mkdir`, `rm`)
         * Other common commands (e.g. `man`, `cat`, `less`, `scp`)
-* There are also some simple overviews on the HydroSci workspace under `fehmTutorial/documentation`. **TODO(dustin)** check relevancy of these, consider moving some into Git so we can link to them here.
+* If you want more, there are a number of "zines" that give a great friendly introduction to these topics:
+    * [Really Friendly Command Line Intro](https://hellowebbooks.com/learn-command-line/) by Hello Web Books (free)
+    * [Bite Size Zines](https://wizardzines.com/) by Julia Evans ($$)
 
 ## Text editor
 Next you will need a proper text editor.
