@@ -479,7 +479,7 @@ cp /proj/hydrosci_ws/FEHM_ws/fehmTutorial/templates/nist120-1800.out ~/FEHM
 
 This command creates the new directory and copies a number of files from our mesh directory that are necessary to the operation of FEHM. Along the way, these files are renamed to have the same root specified (i.e. `cond.stor`). It also creates a link to the water properties file, and generates a template run configuration file (`config.yaml`, more on this soon).
 
-Have a look at the summary of actions printed to the terminal, and familiarize yoruself with the specific actions the command took. Note that two zones (`top` and `bottom`) were added to the material zones file; this is done by default and will be useful when we set boundary conditions. Also note the `Suggested next steps:` section, we'll be working through each of these shortly. **TODO(dustin):** link to reference documentation for commands, once it exists.
+Have a look at the log printed to the terminal, and familiarize yourself with the specific actions the command took. Note that two zones (`top` and `bottom`) were added to the material zones file; this is done by default and will be useful when we set boundary conditions. Also note the `Suggested next steps:` section, we'll be working through each of these shortly. **TODO(dustin):** link to reference documentation for commands, once it exists.
 
 ## Using `config.yaml`
 One of the files created is `cond/config.yaml`. This is the main file for controling how `fehmtk` operates for this specific run. It is here that we'll specify details like rock properties and boundary conditions. You will usually need to fill out most of this yourself before continuing, but for now let's just have a quick look before copying over a prefilled file:
@@ -540,7 +540,7 @@ One of the files created is `cond/config.yaml`. This is the main file for contro
 In FEHM, the default boundary condition is closed to heat and fluid flow. That is, if you do nothing at all, the boundaries of the model domain will not allow any heat or fluid to pass into or out of the model. This is exactly how we want to set up the side boundaries of our box, so that part is done already! Since we’re starting with a conductive (heat-flow only) simulation, the only two boundary conditions left to set are heat flow on the top and bottom of the domain. Boundary conditions are always defined in the FEHM input (or `.dat`) file, though in more complex cases we refer to a separate file for the details.
 
 ### Dirichlet (constant value) top boundary
-We'll start with a simple **Dirichlet** (constant value) boundary condition: 2°C across the entire top boundary. Since this is relatively straightforward, we can prescribe the boundary condition directly in FEHM’s input (.dat) file. We'll set this boundary later (see [Configure FEHM input](#configure-fehm-input)), but for now let's just try to understand how we would set a heat flux boundary condition:
+We'll start with a simple **Dirichlet** (constant value) boundary condition: 2°C across the entire top boundary. Since this is relatively straightforward, we can prescribe the boundary condition directly in FEHM’s input (`.dat`) file. We'll set this boundary later (see [Configure FEHM input](#configure-fehm-input)), but for now let's just try to understand how we would set a heat flux boundary condition:
 
 ```
 hflx
@@ -572,7 +572,7 @@ fehmtk rock_properties ~/FEHM/tutWork/cond/config.yaml
 ```
 
 ## Configure FEHM input
-The main file used to specify how our FEHM simulation will proceed is the FEHM input (or `.dat) file. A simple template was generated earlier when we created our conductive run directory, open it up now to have a look (e.g. `emacs ~/FEHM/tutWork/cond/cond.dat &`). In this file you can see an overall description, followed by a number of named commands known as **macros** or **control statements**. Each of these are used to specify the behaviour of different aspects of the simulation. The file names here have been populated to match the file references found in `config.yaml`.
+The main file used to specify how our FEHM simulation will proceed is the FEHM input (or `.dat`) file. A simple template was generated earlier when we created our conductive run directory, open it up now to have a look (e.g. `emacs ~/FEHM/tutWork/cond/cond.dat &`). In this file you can see an overall description, followed by a number of named commands known as **macros** or **control statements**. Each of these are used to specify the behaviour of different aspects of the simulation. The file names here have been populated to match the file references found in `config.yaml`.
 
 Note that many of the macros currently contain comments; it is up to the user to replace these with real configuration and add any additional macros required to define your simulation. For this tutorial, we'll copy over a prefilled version instead:
 
