@@ -48,4 +48,5 @@ This project is open-source, so you can `clone` and `pull` changes without any s
 * [Git's official tutorial](https://git-scm.com/docs/gittutorial) is quite good, and exposes you to a broad range of commands on the CLI that can help better how Git works.
     * This is better using the CLI, many of the topics covered don't translate well to GUI use
     * Note, this tutorial doesn't interact with GitHub at all
+* [Really Friendly Git Intro](https://hellowebbooks.com/learn-git/) is a free Zine that provides a good overview. It also assumes a CLI approach, though you can follow along with Fork if you prefer.
 * [Git basics slides](https://docs.google.com/presentation/d/1CDegV4cGEJnz6JwGzoCN26UOs8XsWByL-SkAx9VTy0Q/edit?usp=sharing), put together as an introduction and has slides on most important concepts
