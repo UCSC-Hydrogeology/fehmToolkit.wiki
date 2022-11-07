@@ -364,7 +364,7 @@ It is also good practice to also check for the line: `*****Zero Negative Coeffic
 With LaGriT finished, we can use the GMV output (`box.gmv`) to view the mesh. Later, when we’re ready to move on to pre-processing, we’ll use the majority of the remaining files that were written to set up our FEHM simulations.
 
 ## Whirlwind tour of GMV
-This will walk you through some of the basic functionality of GMV. For a more complete description, the GMV manual is available on the HydroSci workspace under `fehmTutorial/documentation`. **TODO(dustin):** consider hosting this manual on GitHub and linking to it here.
+This will walk you through some of the basic functionality of GMV. For a more complete description, see the [GMV manual](http://www.gmv-barracuda.com/doc.color.pdf).
 
 A couple of important notes about GMV:
 * GMV works best with a three-button mouse, as all three are used to navigate around the mesh (zoom, pan, spin).
