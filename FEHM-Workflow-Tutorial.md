@@ -136,7 +136,7 @@ To run an FEHM simulation, you will first need to construct a **mesh** (or "grid
     * In 3D, typical elements are **tetrahedra** (or “tets”; connecting 4 nodes).
 * You may also see references to **cells** while working with FEHM. These are node-centered regions that each node effectively represents.
     * The borders of each cell are defined halfway between one node its connected neighbors, along edges defined by elements.
-* See [FEHM documentation](https://lanl.github.io/FEHM/) and its references for more information on finite volume representations and voronoi cells.
+* See [FEHM's User Manual](https://lanl.github.io/FEHM/) and its references for more information on finite volume representations and voronoi cells.
 
 ## Setting up a working directory
 To start, you’ll need to set up a working directory for your FEHM simulations, a working directory for this tutorial, and a mesh directory. 
@@ -585,7 +585,7 @@ cp /proj/hydrosci_ws/FEHM_ws/fehmTutorial/templates/cond.dat ~/FEHM/tutWork/cond
 ### Anatomy of FEHM input (`.dat`) files
 Open the new `.dat` file in a text editor (e.g. `emacs ~/FEHM/tutWork/cond/cond.dat &`) so we can go over some of the macros found there. Note that macros can be called more than once, with cumulative effect (as is done with `node` and `hflx`). **TODO(dustin):** amend .dat fixture to include multiple node references.
 
-At this point, it’s probably a good idea to familiarize yourself with FEHMs user manual, which you can find in the “documentation” folder of the tutorial files. Once you open this up, search for `“control statement cont”` (in quotes), and you’ll find a verbose description of the syntax and usage for the first macro we'll enocunter. As we proceed, you should take a moment to look up each macro as they come up. **TODO(dustin):** move reference documents to a better place.
+At this point, it’s probably a good idea to familiarize yourself with [FEHM's User Manual](https://lanl.github.io/FEHM/). Once there, click through to `Macros`, then `cont`, and you’ll find a verbose description of the syntax and usage for the first macro we'll encounter. As we proceed, you should take a moment to look up each macro as they come up.
 
 #### Control statement `cont`
 The `cont` macro creates AVS-formatted “contour files”, which are saves of the simulation state for all nodes at infrequent intervals. At a minimum, you should specify temperature, pressure, and velocity, though a number of other useful outputs are available as well. Since these files can be quite large, it is best to aim for at most 10-20 of these to be saved during the entire simulation (unless you are planning to build an animation). The save interval is specified at the top, and is currently set to save every 10,000 time steps (the maximum allowed for this simulation), and to create an additional save after 10 million years of simulation time – ensuring that we’ll get 10 contour outputs over the duration of this simulation, plus one for the initial state.
@@ -684,7 +684,7 @@ Since this is a coupled model, we need to set the fluid flow boundary conditions
     ```
 
 #### FEHM input changes
-We need to make a number of changes to the FEHM input file in order to convert it to a coupled run. There a quite a few, but it's worth going through the exercise of altering this file yourself. Follow along by looking up each macro in the FEHM user manual (TODO link), this will help to better understand the changes you are making.
+We need to make a number of changes to the FEHM input file in order to convert it to a coupled run. There a quite a few, but it's worth going through the exercise of altering this file yourself. Follow along by looking up each macro in [FEHM's User Manual](https://lanl.github.io/FEHM/), this will help to better understand the changes you are making.
 
 1. Open the FEHM input file for the new run (e.g. `emacs ~/FEHM/tutWork/p15/p15.dat`)
 1. Update the `sol` (solution) macro to read:
