@@ -73,7 +73,9 @@ optional arguments:
 ```
 usage: fehmtk rock_properties [-h] config_file
 
-Generate rock properties files (rock_properties, conductivity, pore_pressure, permeability), based on configuration under `rock_properties_config` in specified file. These files must be referenced in FEHM input file to be used. See config documentation for available property models.
+Generate rock properties files (rock_properties, conductivity, pore_pressure, permeability), based
+on configuration under `rock_properties_config` in specified file. These files must be referenced in
+FEHM input file to be used. See config documentation for available property models.
 
 positional arguments:
   config_file  Run configuration (config.yaml) file
