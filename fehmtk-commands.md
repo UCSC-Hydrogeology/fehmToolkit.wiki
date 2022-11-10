@@ -15,9 +15,9 @@ For the most recent documentation, access the command help directly:
     history             Summary plots of run history file
     summary             Summarize run's final output as CSV
     compare             Compare two run's final outputs as CSV
+    append_zones        Append zones from one zone file to another, overwriting the target
     hydrostat           Calculate hydrostatic pressures from thermal state
     legacy_config       Create config.yaml from legacy configuration files (e.g. .hfi/.rpi/.ipi)
-    append_zones        Append zones from one zone file to another, overwriting the target
 ```
 
 # run_from_mesh
@@ -202,6 +202,23 @@ optional arguments:
                         "node" macros in FEHM input file)
 ```
 
+# append_zones
+```
+usage: fehmtk append_zones [-h] source_file target_file zones [zones ...]
+
+Append zones from one zone file to another, overwriting the target file with the combined data.
+This is commonly used to add outside zones to a material zone file, to allow them to be
+referenced by FEHM.
+
+positional arguments:
+  source_file  Source file for new zones to add
+  target_file  Target file that new zones will be added to
+  zones        Space-separated list of zone names or numbers to append
+
+optional arguments:
+  -h, --help   show this help message and exit
+```
+
 # hydrostat
 ```
 usage: fehmtk hydrostat [-h] config_file output_file
@@ -291,21 +308,4 @@ optional arguments:
                         Heat flux file
   --initial_conditions_file INITIAL_CONDITIONS_FILE
                         Initial_conditions file
-```
-
-# append_zones
-```
-usage: fehmtk append_zones [-h] source_file target_file zones [zones ...]
-
-Append zones from one zone file to another, overwriting the target file with the combined data.
-This is commonly used to add outside zones to a material zone file, to allow them to be
-referenced by FEHM.
-
-positional arguments:
-  source_file  Source file for new zones to add
-  target_file  Target file that new zones will be added to
-  zones        Space-separated list of zone names or numbers to append
-
-optional arguments:
-  -h, --help   show this help message and exit
 ```
