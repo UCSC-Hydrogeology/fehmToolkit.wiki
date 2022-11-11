@@ -93,7 +93,7 @@ optional arguments:
 ```
 
 # rock_properties
-This command requires configuration to be set in a `config_file`. See the [Run configuration specification](https://github.com/UCSC-Hydrogeology/fehmToolkit/wiki/Run-configuration-specification) for details on format and supported options.
+This command requires configuration to be set in a `config_file`. See the [run configuration specification](https://github.com/UCSC-Hydrogeology/fehmToolkit/wiki/Run-configuration-specification) for details on format and supported options.
 
 ```
 usage: fehmtk rock_properties [-h] config_file
@@ -111,7 +111,7 @@ optional arguments:
 ```
 
 # heat_flux
-This command requires configuration to be set in a `config_file`. See the [Run configuration specification](https://github.com/UCSC-Hydrogeology/fehmToolkit/wiki/Run-configuration-specification) for details on format and supported options.
+This command requires configuration to be set in a `config_file`. See the [run configuration specification](https://github.com/UCSC-Hydrogeology/fehmToolkit/wiki/Run-configuration-specification) for details on format and supported options.
 
 ```
 usage: fehmtk heat_flux [-h] [--plot] config_file
@@ -130,7 +130,7 @@ optional arguments:
 ```
 
 # flow
-This command requires configuration to be set in a `config_file`. See the [Run configuration specification](https://github.com/UCSC-Hydrogeology/fehmToolkit/wiki/Run-configuration-specification) for details on format and supported options.
+This command requires configuration to be set in a `config_file`. See the [run configuration specification](https://github.com/UCSC-Hydrogeology/fehmToolkit/wiki/Run-configuration-specification) for details on format and supported options.
 
 ```
 usage: fehmtk flow [-h] config_file
@@ -226,7 +226,7 @@ optional arguments:
 ```
 
 # hydrostat
-This command requires configuration to be set in a `config_file`. See the [Run configuration specification](https://github.com/UCSC-Hydrogeology/fehmToolkit/wiki/Run-configuration-specification) for details on format and supported options.
+This command requires configuration to be set in a `config_file`. See the [run configuration specification](https://github.com/UCSC-Hydrogeology/fehmToolkit/wiki/Run-configuration-specification) for details on format and supported options.
 
 ```
 usage: fehmtk hydrostat [-h] config_file output_file
