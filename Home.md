@@ -11,7 +11,7 @@ Recipes for solving common problems.
 ## Reference
 Technical documentation of the code and CLI commands.
 * [Command reference](wiki/command-reference)
-* [Run configuration specification](wiki/run-configuration/specification)
+* [Run configuration specification](wiki/run-configuration-specification)
 
 ## Discussions
 Context regarding the project, key decisions, and why things are done they way they are.
