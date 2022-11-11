@@ -21,7 +21,7 @@ params:
   water_conductivity: 0.62
 ```
 
-Example configs can be found in the repository test fixtures, e.g. [here](test/end_to_end/fixtures/outcrop_2d/cond/config.yaml).
+Example configs can be found in the repository test fixtures, e.g. [here](https://github.com/UCSC-Hydrogeology/fehmToolkit/tree/main/test/end_to_end/fixtures/outcrop_2d/cond/config.yaml).
 
 # General configuration
 ## Files config
@@ -35,7 +35,7 @@ files_config:
   # ...
   water_properties: ../../nist120-1800.out
 ```
-This only shows a few keys, see [files_config.py](fehmtk/config/files_config.py) for full list of keys.
+This only shows a few keys, see [files_config.py](https://github.com/UCSC-Hydrogeology/fehmToolkit/tree/main/fehmtk/config/files_config.py) for full list of keys.
 
 ## Command defaults
 The `command_defaults` configuration allows the user to provide defaults for optional command line arguments. When those arguments are not provided explicitly when invoking a command, these defaults will be used instead.
@@ -68,7 +68,7 @@ heat_flux_config:
       constant: 3.67e-07
 ```
 
-See [heat_flux_models.py](fehmtk/preprocessors/heat_flux_models.py) for a full list of supported models and their required params.
+See [heat_flux_models.py](https://github.com/UCSC-Hydrogeology/fehmToolkit/tree/main/fehmtk/preprocessors/heat_flux_models.py) for a full list of supported models and their required params.
 
 ## Boundaries config
 Mapping with a single top level key `flow_configs`, with a list of FlowConfigs as a value:
@@ -123,7 +123,7 @@ rock_properties_config:
   zone_assignment_order: [1, 2]
 ```
 
-See [property_models](fehmtk/property_models) for a full list of supported models and their required params.
+See [property_models](https://github.com/UCSC-Hydrogeology/fehmToolkit/tree/main/fehmtk/property_models) for a full list of supported models and their required params.
 
 ## Pressure config (optional)
 **Note:** The `hydrostatic pressure` utility is considered deprecated. It is recommended to use FEHM itself to compute hydrostatic pressures. (TODO: link to a sample workflow for this)
