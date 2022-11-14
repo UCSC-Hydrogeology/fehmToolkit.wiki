@@ -625,7 +625,9 @@ fehmtk heat_flux ~/tutwork/cond/config.yaml
 This will generate a `.hflx` file for FEHM to use, including a node-by-node prescription of heat input in megawatts. We still need to reference this file in the main FEHM input file for it to be used, but we'll come back to this later.
 
 ## Rock properties
-Next, we assign rock properties to nodes in our mesh through use of the `fehmtk rock_properties` command. This will use configuration found in the `config.yaml` file under `rock_properties_config` to generate `.cond`, `.perm`, `.ppor`, and `.rock` files (see [Table 2](#file-types) for details). Open up the file and take a moment to look through this section again before continuing (e.g. `emacs ~/tutwork/cond/config.yaml &`). Rock property models are defined [here](https://github.com/UCSC-Hydrogeology/fehmToolkit/tree/main/fehmtk/property_models) with documentation in-line.
+Next, we assign rock properties to nodes in our mesh through use of the `fehmtk rock_properties` command. This will use configuration found in the `config.yaml` file under `rock_properties_config` to generate `.cond`, `.perm`, `.ppor`, and `.rock` files (see [Table 2](#file-types) for details).
+
+Open up the file and take a moment to look through this section again before continuing (e.g. `emacs ~/tutwork/cond/config.yaml &`). Rock property models are defined [here](https://github.com/UCSC-Hydrogeology/fehmToolkit/tree/main/fehmtk/property_models) with documentation in-line.
 
 Once you're happy with the configuration, run the command:
 ```zsh
