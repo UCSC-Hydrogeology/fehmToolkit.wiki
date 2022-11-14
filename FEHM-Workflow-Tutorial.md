@@ -533,7 +533,7 @@ cp ~/code/fehmToolkit/tutorial_files/nist120-1800.out ~/tutwork
 1. Call `run_from_mesh`:
 
     ```zsh
-    fehmtk run_from_mesh mesh cond ../nist120-1800.out --run_root cond --append_zones top bottom
+    fehmtk run_from_mesh mesh cond nist120-1800.out --run_root cond --append_zones top bottom
     ```
 
 This command creates the new directory and copies a number of files from our mesh directory that are necessary to the operation of FEHM. Along the way, these files are renamed to have the same root specified (i.e. `cond.stor`). It also creates a link to the water properties file, and generates a template run configuration file (`config.yaml`, more on this soon).
