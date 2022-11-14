@@ -552,9 +552,10 @@ One of the files created is `cond/config.yaml`. This is the main file for contro
     1. Look at the `files_config` section.
         * This is how `fehmtk` knows where each of the key files are.
         * Some of these don't yet exist; `fehmtk` will use these filenames when it writes them.
-    1. Notice the various entries starting with `replace__`.
-        * Each needs to be replaced with real values to be valid.
-        * These provide hints as to the type of data they are expecting (e.g. `str` or `int`).
+    1. Notice the various entries starting with `TYPE__`.
+        * Each needs to be replaced with real values of the relevant data type to be valid.
+    1. Notice the `REQUIRED__` and `OPTIONAL__` markers.
+        * These let the user know which entries are required, but the CAPS__ pieces must all be removed before using the config. Optional blocks can be removed entirely.
 1. Now copy over the prefilled version to continue the tutorial:
 
     ```zsh
