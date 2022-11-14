@@ -204,15 +204,14 @@ To start, you’ll need to set up a working directory for your FEHM simulations,
 1. Create directories for the tutorial
 
     ```zsh
-    mkdir ~/FEHM
-    mkdir ~/FEHM/tutWork
-    mkdir ~/FEHM/tutWork/mesh
+    mkdir ~/tutwork
+    mkdir ~/tutwork/mesh
     ```
 
 1. Copy the tutorials' LaGriT input file into your working directory
 
     ```zsh
-    cd ~/FEHM/tutWork/mesh
+    cd ~/tutwork/mesh
     cp ~/code/fehmToolkit/tutorial_files/box.lgi .
     ```
 
@@ -413,7 +412,7 @@ finish
 Now that you know what goes into a LaGriT input file, it’s time to feed the input file into LaGriT:
 
 ```zsh
-cd ~/FEHM/tutWork/mesh
+cd ~/tutwork/mesh
 lagritl < box.lgi
 ```
 
@@ -440,7 +439,7 @@ The following opens up GMV, and gives you a view of the outside of your grid wit
 1. Open GMV
 
     ```zsh
-    cd ~/FEHM/tutWork/mesh
+    cd ~/tutwork/mesh
     gmvl &
     ```
 
@@ -512,7 +511,7 @@ cp ~/code/fehmToolkit/tutorial_files/nist120-1800.out ~/FEHM
 1. Start by moving to one folder above our `mesh` directory and ensuring our `fehmtk` environment is active:
 
     ```zsh
-    cd ~/FEHM/tutWork
+    cd ~/tutwork
     conda activate fehmtk
     ```
 
@@ -559,7 +558,7 @@ One of the files created is `cond/config.yaml`. This is the main file for contro
 1. Now copy over the prefilled version to continue the tutorial:
 
     ```zsh
-    cp ~/code/fehmToolkit/tutorial_files/cond_config.yaml ~/FEHM/tutWork/cond/config.yaml
+    cp ~/code/fehmToolkit/tutorial_files/cond_config.yaml ~/tutwork/cond/config.yaml
     ```
 
 1. Open the new file.
@@ -616,34 +615,34 @@ The first line starts the “hflx macro”, which continues until it is ended wi
 ### Neumann (constant rate) bottom boundary
 The bottom of the model domain will follow a **Neumann** (constant rate) boundary condition, but we’ll need to specify the rate of heat input individually for each node.
 
-We have a command (`fehmtk heat_in`) which assigns heat input to the bottom boundary as a function of node coordinates. This command uses configuration specified in the `config.yaml` file under `heat_flux_config`; we reviewed this file in general earlier but it's worth opening it up again and having a look at this part specifically (e.g. `emacs ~/FEHM/tutWork/cond/config.yaml`). In this case, the `heat_flux_model` used is for `crustal_age`, which assumes a lithospheric cooling curve to determine heat input as a function of x (one of the horizontal dimensions in our mesh). Heat flux models are defined [here](https://github.com/UCSC-Hydrogeology/fehmToolkit/blob/main/fehmtk/preprocessors/boundary_models.py) with documentation in-line.
+We have a command (`fehmtk heat_in`) which assigns heat input to the bottom boundary as a function of node coordinates. This command uses configuration specified in the `config.yaml` file under `heat_flux_config`; we reviewed this file in general earlier but it's worth opening it up again and having a look at this part specifically (e.g. `emacs ~/tutwork/cond/config.yaml`). In this case, the `heat_flux_model` used is for `crustal_age`, which assumes a lithospheric cooling curve to determine heat input as a function of x (one of the horizontal dimensions in our mesh). Heat flux models are defined [here](https://github.com/UCSC-Hydrogeology/fehmToolkit/blob/main/fehmtk/preprocessors/boundary_models.py) with documentation in-line.
 
 Once you're happy with the configuration, run the command:
 ```zsh
-fehmtk heat_in ~/FEHM/tutWork/cond/config.yaml
+fehmtk heat_in ~/tutwork/cond/config.yaml
 ```
 
 This will generate a `.hflx` file for FEHM to use, including a node-by-node prescription of heat input in megawatts. We still need to reference this file in the main FEHM input file for it to be used, but we'll come back to this later.
 
 ## Rock properties
-Next, we assign rock properties to nodes in our mesh through use of the `fehmtk rock_properties` command. This will use configuration found in the `config.yaml` file under `rock_properties_config` to generate `.cond`, `.perm`, `.ppor`, and `.rock` files (see [Table 2](#file-types) for details). Open up the file and take a moment to look through this section again before continuing (e.g. `emacs ~/FEHM/tutWork/cond/config.yaml &`). Rock property models are defined [here](https://github.com/UCSC-Hydrogeology/fehmToolkit/tree/main/fehmtk/property_models) with documentation in-line.
+Next, we assign rock properties to nodes in our mesh through use of the `fehmtk rock_properties` command. This will use configuration found in the `config.yaml` file under `rock_properties_config` to generate `.cond`, `.perm`, `.ppor`, and `.rock` files (see [Table 2](#file-types) for details). Open up the file and take a moment to look through this section again before continuing (e.g. `emacs ~/tutwork/cond/config.yaml &`). Rock property models are defined [here](https://github.com/UCSC-Hydrogeology/fehmToolkit/tree/main/fehmtk/property_models) with documentation in-line.
 
 Once you're happy with the configuration, run the command:
 ```zsh
-fehmtk rock_properties ~/FEHM/tutWork/cond/config.yaml
+fehmtk rock_properties ~/tutwork/cond/config.yaml
 ```
 
 ## Configure FEHM input
-The main file used to specify how our FEHM simulation will proceed is the FEHM input (or `.dat`) file. A simple template was generated earlier when we created our conductive run directory, open it up now to have a look (e.g. `emacs ~/FEHM/tutWork/cond/cond.dat &`). In this file you can see an overall description, followed by a number of named commands known as **macros** or **control statements**. Each of these are used to specify the behaviour of different aspects of the simulation. The file names here have been populated to match the file references found in `config.yaml`.
+The main file used to specify how our FEHM simulation will proceed is the FEHM input (or `.dat`) file. A simple template was generated earlier when we created our conductive run directory, open it up now to have a look (e.g. `emacs ~/tutwork/cond/cond.dat &`). In this file you can see an overall description, followed by a number of named commands known as **macros** or **control statements**. Each of these are used to specify the behaviour of different aspects of the simulation. The file names here have been populated to match the file references found in `config.yaml`.
 
 Note that many of the macros currently contain comments; it is up to the user to replace these with real configuration and add any additional macros required to define your simulation. For this tutorial, we'll copy over a prefilled version instead:
 
 ```zsh
-cp ~/code/fehmToolkit/tutorial_files/cond.dat ~/FEHM/tutWork/cond/
+cp ~/code/fehmToolkit/tutorial_files/cond.dat ~/tutwork/cond/
 ```
 
 ### Anatomy of FEHM input (`.dat`) files
-Open the new `.dat` file in a text editor (e.g. `emacs ~/FEHM/tutWork/cond/cond.dat &`) so we can go over some of the macros found there. Note that macros can be called more than once, with cumulative effect (as is done with `node` and `hflx`).
+Open the new `.dat` file in a text editor (e.g. `emacs ~/tutwork/cond/cond.dat &`) so we can go over some of the macros found there. Note that macros can be called more than once, with cumulative effect (as is done with `node` and `hflx`).
 
 At this point, it’s probably a good idea to familiarize yourself with [FEHM's User Manual](https://lanl.github.io/FEHM/). Once there, click through to `Macros`, then `cont`, and you’ll find a verbose description of the syntax and usage for the first macro we'll encounter. As we proceed, you should take a moment to look up each macro as they come up.
 
@@ -669,7 +668,7 @@ Lastly, the FEHM control file must always end with `stop`, followed by a blank l
 With all of the preprocessing done, and the FEHM input file set up correctly, running the simulation is fairly straightforward:
 
 ```zsh
-cd ~/FEHM/tutWork/cond
+cd ~/tutwork/cond
 gofehml3
 ```
 
@@ -690,7 +689,7 @@ The first way to monitor your run as it goes is to open up the output file that 
 Another useful file is the history file (`cond.hist` in this case), which contains a running log of time as well as pressure and temperature for each of the monitored nodes at every timestep. The format of this file makes it somewhat difficult to parse by eye, but you can use `fehmtk history` to generate plots of the data:
 
 ```zsh
-fehmtk history ~/FEHM/tutWork/cond/config.yaml
+fehmtk history ~/tutwork/cond/config.yaml
 ```
 
 Wait until the simulation finishes before proceeding. You can check this through the history file, or by looking for the very clear banner that FEHM places at the end of the `.out` and `.err` files including an end date and time – when this appears you know you’re done. The key outputs from a finished run are the restart (or `.fin`) file, and the contour output (or `.avs`) files; see [Table 2](#file-types) for details.
@@ -706,14 +705,14 @@ It is important to note that the conductive simulation did not use pressure at a
 1. Create a new directory from a previous run:
 
     ```zsh
-    cd ~/FEHM/tutWork
+    cd ~/tutwork
     fehmtk run_from_run cond/config.yaml p15 --run_root p15
     ```
 
 1. Copy over the prefilled initial state (tutorial only)
 
     ```zsh
-    cp ~/code/fehmToolkit/tutorial_files/p15.ini ~/FEHM/tutWork/p15/p15.ini
+    cp ~/code/fehmToolkit/tutorial_files/p15.ini ~/tutwork/p15/p15.ini
     ```
 
 After the conductive run, we typically choose more descriptive folder names; in this case “p15” to indicate a permeability of $10^{-15} m^2$ in the aquifer layer. Note that this command also copies over existing rock property and boundary condition files (.rock, .perm, .hflx, etc.), so we only need to regenerate those if we want something to change.
@@ -721,7 +720,7 @@ After the conductive run, we typically choose more descriptive folder names; in 
 #### Fluid flow boundary conditions
 Since this is a coupled model, we need to set the fluid flow boundary conditions. For this example, we'll do this for the top of the model domain, leaving the others implicitly as no-flow boundaries. We do this by using `fehmtk flow`, which sets the initial pressure of specific nodes according to the configuration. This is especially convenient when we have sloped surfaces on the top boundary, which may require different pressures, but also works for simpler cases.
 
-1. Open the configuration file for the new run (e.g. `emacs ~/FEHM/tutWork/p15/config.yaml`)
+1. Open the configuration file for the new run (e.g. `emacs ~/tutwork/p15/config.yaml`)
 1. Add the following block to the end of config:
 
     ```yaml
@@ -741,13 +740,13 @@ Since this is a coupled model, we need to set the fluid flow boundary conditions
 1. Generate the flow file to enforce our boundary condition:
 
     ```zsh
-    fehmtk flow ~/FEHM/tutWork/p15/config.yaml
+    fehmtk flow ~/tutwork/p15/config.yaml
     ```
 
 #### FEHM input changes
 We need to make a number of changes to the FEHM input file in order to convert it to a coupled run. There a quite a few, but it's worth going through the exercise of altering this file yourself. Follow along by looking up each macro in [FEHM's User Manual](https://lanl.github.io/FEHM/), this will help to better understand the changes you are making.
 
-1. Open the FEHM input file for the new run (e.g. `emacs ~/FEHM/tutWork/p15/p15.dat`)
+1. Open the FEHM input file for the new run (e.g. `emacs ~/tutwork/p15/p15.dat`)
 1. Update the `sol` (solution) macro to read:
 
     ```
@@ -801,7 +800,7 @@ That's it! The run is now fully configured and set to perform a coupled simulati
 Once the setup is complete, initiating the simulation is exactly the same as it was for our previous run:
 
 ```zsh
-    cd ~/FEHM/tutWork/p15
+    cd ~/tutwork/p15
     gofehml3
 ```
 
