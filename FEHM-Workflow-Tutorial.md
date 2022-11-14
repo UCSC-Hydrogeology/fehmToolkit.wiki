@@ -761,7 +761,7 @@ We need to make a number of changes to the FEHM input file in order to convert i
     ```
 
     * This is the main switch to enable a coupled solution
-1. Add a call to the `eos` (equation of state) macro:
+1. Add a call to the `eos` (equation of state) macro, after `ctrl` and before `stop`:
 
     ```
     eos
@@ -772,9 +772,10 @@ We need to make a number of changes to the FEHM input file in order to convert i
 
     * The first number (`5`) tells FEHM to use the NIST lookup table for water properties.
     * The rest are not used when using a lookup table, but we tend to fill them in with sensible values anyway.
+    * This could actually be added anywhere in the file, we're only being specific here to avoid confusion.
 1. Remove the call to the `init` macro completely.
     * FEHM will default to using the initial conditions specified in `config.yaml` and `fehmn.files`, which we set up earlier as `p15.ini`.
-1. Add a call to the `flow` macro:
+1. Add a call to the `flow` macro, after the `ppor` macro and before the first `hflx`:
 
     ```
     flow
@@ -783,6 +784,7 @@ We need to make a number of changes to the FEHM input file in order to convert i
     ```
 
     * This sets the constant pressure top boundary condition that we configured earlier.
+    * This could actually be added anywhere in the file, we're only being specific here to avoid confusion.
 1. Reduce the total simulation time in the `time` macro:
     * This is the second number on the first line:
         * `365e8` -> `365e5`
