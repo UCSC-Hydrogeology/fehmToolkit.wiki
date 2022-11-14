@@ -120,7 +120,9 @@ To start, we need install install a system for managing virual environments. The
 
 1. Close all terminal windows and reopen for the changes to take effect.
 
-Your prompt should now start with `(base)`, which means that you are currently using your `base` Python environment. In general, it is best to avoid installing any packages into `base`, so you always have something clean to fall back to in case other environments get into a bad state. Instead, create additional environments for each project or use case you have, and install software in those; we'll do this soon.
+Your prompt should now start with `(base)`, which means that you are currently using your `base` Python environment.
+
+In general, it is best to avoid installing any packages into `base`, so you always have something clean to fall back to in case other environments get into a bad state. Instead, create additional environments for each project or use case you have, and install software in those; we'll do this soon.
 
 ### Install `fehmtk`
 We'll download the most recent version of `fehmtk` from GitHub and set it up as a Git repository on our local system. We'll do this via the [`git clone` command](https://git-scm.com/docs/git-clone). Git comes pre-installed on most systems, so we should be able to jump right in:
@@ -174,15 +176,16 @@ That's all! You now have a working installation of Python, Anaconda, and `fehmtk
 Before `fehmtk` was developed, most of the processing for FEHM simulations was done in MATLAB. If you need access to these legacy scripts, have a look at the group's [MATLAB Setup Instructions](https://docs.google.com/document/d/1tRGImqU_o8rga1P2xFAAhMv0u1QDgZdscgpCHB6_Kjw/edit?usp=sharing).
 
 ## Commands and usage
-**TODO(dustin):** review Table 1, probably want to add python, conda, etc.
-
 **Table 1.** Software commands and usage
 | Command | Software | Purpose |
 | ------- | -------- | ------- |
-| matlab | MATLAB | Preprocessing, Postprocessing |
 | lagritl | LaGriT | Mesh generation |
-| gmvl | GMV | Mesh generation, Preprocessing, Postprocessing |
 | gofehml3 | FEHM | Simulation |
+| gmvl | GMV | Mesh generation, Preprocessing, Postprocessing |
+| fehmtk | FEHM Toolkit | Preprocessing, Postprocessing |
+| conda | Anaconda | Python environment and package management |
+| git | Git | Access to `fehmtk`, version control |
+| matlab | MATLAB | Legacy toolkit |
 
 # II. Mesh generation
 To run an FEHM simulation, you will first need to construct a **mesh** (or "grid").
