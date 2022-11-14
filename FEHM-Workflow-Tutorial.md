@@ -728,9 +728,10 @@ Since this is a coupled model, we need to set the fluid flow boundary conditions
 
 1. Open the configuration file for the new run (e.g. `emacs ~/FEHM/tutWork/p15/config.yaml`)
 1. Add the following block to the end of config:
+
     ```yaml
-    boundaries_config:
-      flow_configs:
+    flow_config:
+      boundary_configs:
       - boundary_model:
           kind: 'open_flow'
           params:
