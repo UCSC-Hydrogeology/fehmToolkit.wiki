@@ -584,7 +584,7 @@ One of the files created is `cond/config.yaml`. This is the main file for contro
 | .fin | FEHM | Temperature, saturation, and pressure output for all nodes, updated whenever .avs output is saved and at end |
 | .flow | fehmtk&nbsp;flow | Flow file for use with FLOW macro, setting depth-dependent hydrostatic boundary condition at mesh top |
 | .gmv | LaGriT | Visualization file for use with GMV or Paraview |
-| .hflx | fehmtk&nbsp;heat_in | Heatflux file for use with HFLX macro, setting heatflow input at mesh bottom |
+| .hflx | fehmtk&nbsp;heat_flux | Heatflux file for use with HFLX macro, setting heatflow input at mesh bottom |
 | .hist | FEHM | Output at every timestep for nodes specified in .dat file |
 | .iap | fehmtk&nbsp;hydrostat | Initial ambient pressure file, list of hydrostatic pressure by node based on ambient thermal conditions |
 | .ini | fehmtk&nbsp;run_from_run | Temperature, saturation, and pressure initial conditions for all nodes. Format is identical to .fin file |
@@ -615,11 +615,11 @@ The first line starts the “hflx macro”, which continues until it is ended wi
 ### Neumann (constant rate) bottom boundary
 The bottom of the model domain will follow a **Neumann** (constant rate) boundary condition, but we’ll need to specify the rate of heat input individually for each node.
 
-We have a command (`fehmtk heat_in`) which assigns heat input to the bottom boundary as a function of node coordinates. This command uses configuration specified in the `config.yaml` file under `heat_flux_config`; we reviewed this file in general earlier but it's worth opening it up again and having a look at this part specifically (e.g. `emacs ~/tutwork/cond/config.yaml`). In this case, the `heat_flux_model` used is for `crustal_age`, which assumes a lithospheric cooling curve to determine heat input as a function of x (one of the horizontal dimensions in our mesh). Heat flux models are defined [here](https://github.com/UCSC-Hydrogeology/fehmToolkit/blob/main/fehmtk/preprocessors/boundary_models.py) with documentation in-line.
+We have a command (`fehmtk heat_flux`) which assigns heat input to the bottom boundary as a function of node coordinates. This command uses configuration specified in the `config.yaml` file under `heat_flux_config`; we reviewed this file in general earlier but it's worth opening it up again and having a look at this part specifically (e.g. `emacs ~/tutwork/cond/config.yaml`). In this case, the `heat_flux_model` used is for `crustal_age`, which assumes a lithospheric cooling curve to determine heat input as a function of x (one of the horizontal dimensions in our mesh). Heat flux models are defined [here](https://github.com/UCSC-Hydrogeology/fehmToolkit/blob/main/fehmtk/preprocessors/boundary_models.py) with documentation in-line.
 
 Once you're happy with the configuration, run the command:
 ```zsh
-fehmtk heat_in ~/tutwork/cond/config.yaml
+fehmtk heat_flux ~/tutwork/cond/config.yaml
 ```
 
 This will generate a `.hflx` file for FEHM to use, including a node-by-node prescription of heat input in megawatts. We still need to reference this file in the main FEHM input file for it to be used, but we'll come back to this later.
