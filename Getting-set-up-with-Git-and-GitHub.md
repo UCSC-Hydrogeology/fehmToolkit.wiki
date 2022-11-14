@@ -30,6 +30,7 @@ This project is open-source, so you can `clone` and `pull` changes without any s
         ssh-keygen -t ed25519 -C "your_email@example.com"
         ssh-add -K ~/.ssh/id_ed25519
         ```
+        * If you get an error like `Could not open a connection to your authentication agent`, this is because the software we're trying to use to manage your ssh key hasn't been started. Run ``eval `ssh-agent -s` `` to start it.
     1. Add `ssh-add -K ~/.ssh/id_ed25519 &> /dev/null` to your `~/.bash_profile` or `~/.zprofile`
         * If you don't know which shell you're using, `echo $SHELL` should tell you
     1. Upload your public key to the [GitHub settings page](https://github.com/settings/keys)
