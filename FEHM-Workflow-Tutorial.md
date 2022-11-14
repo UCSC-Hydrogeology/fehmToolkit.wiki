@@ -213,7 +213,7 @@ To start, you’ll need to set up a working directory for your FEHM simulations,
 
     ```zsh
     cd ~/FEHM/tutWork/mesh
-    cp /proj/hydrosci_ws/FEHM_ws/fehmTutorial/templates/box.lgi .
+    cp ~/code/fehmToolkit/tutorial_files/box.lgi .
     ```
 
     * Note the `.` at the end of the second line, this means “here”.
@@ -505,7 +505,7 @@ For any FEHM simulations to work, we need to specify the fluid properties over t
 Since this is a sizable file, each user typically only keeps one copy of this and creates links to it for each new simulation. For now, copy the lookup table to your FEHM directory:
 
 ```zsh
-cp /proj/hydrosci_ws/FEHM_ws/fehmTutorial/templates/nist120-1800.out ~/FEHM
+cp ~/code/fehmToolkit/tutorial_files/nist120-1800.out ~/FEHM
 ```
 
 ## Making a run directory
@@ -559,7 +559,7 @@ One of the files created is `cond/config.yaml`. This is the main file for contro
 1. Now copy over the prefilled version to continue the tutorial:
 
     ```zsh
-    cp /proj/hydrosci_ws/FEHM_ws/fehmTutorial/templates/cond_config.yaml ~/FEHM/tutWork/cond/config.yaml
+    cp ~/code/fehmToolkit/tutorial_files/cond_config.yaml ~/FEHM/tutWork/cond/config.yaml
     ```
 
 1. Open the new file.
@@ -567,8 +567,6 @@ One of the files created is `cond/config.yaml`. This is the main file for contro
         * Take a few minutes trying to work out what each section is doing.
         * The [`fehmtk` readme](https://github.com/UCSC-Hydrogeology/fehmToolkit#configuration) provides details on this file's specification.
 1. Close the file without making changes.
-
-**TODO(dustin):** create `cond_config.yaml` and its coupled counterpart
 
 ## File types
 **Table 2.** FEHM and related file types
@@ -618,8 +616,7 @@ The first line starts the “hflx macro”, which continues until it is ended wi
 ### Neumann (constant rate) bottom boundary
 The bottom of the model domain will follow a **Neumann** (constant rate) boundary condition, but we’ll need to specify the rate of heat input individually for each node.
 
-We have a command (`fehmtk heat_in`) which assigns heat input to the bottom boundary as a function of node coordinates. This command uses configuration specified in the `config.yaml` file under `heat_flux_config`; we reviewed this file in general earlier but it's worth opening it up again and having a look at this part specifically (e.g. `emacs ~/FEHM/tutWork/cond/config.yaml`). In this case, the `heat_flux_model` used is for `crustal_age`, which assumes a lithospheric cooling curve to determine heat input as a function of x (one of the horizontal dimensions in our mesh). Heat flux models are defined [here](https://github.com/UCSC-Hydrogeology/fehmToolkit/blob/master/fehmtk/preprocessors/heat_flux_models.py
-) with documentation in-line.
+We have a command (`fehmtk heat_in`) which assigns heat input to the bottom boundary as a function of node coordinates. This command uses configuration specified in the `config.yaml` file under `heat_flux_config`; we reviewed this file in general earlier but it's worth opening it up again and having a look at this part specifically (e.g. `emacs ~/FEHM/tutWork/cond/config.yaml`). In this case, the `heat_flux_model` used is for `crustal_age`, which assumes a lithospheric cooling curve to determine heat input as a function of x (one of the horizontal dimensions in our mesh). Heat flux models are defined [here](https://github.com/UCSC-Hydrogeology/fehmToolkit/blob/main/fehmtk/preprocessors/boundary_models.py) with documentation in-line.
 
 Once you're happy with the configuration, run the command:
 ```zsh
@@ -641,14 +638,12 @@ The main file used to specify how our FEHM simulation will proceed is the FEHM i
 
 Note that many of the macros currently contain comments; it is up to the user to replace these with real configuration and add any additional macros required to define your simulation. For this tutorial, we'll copy over a prefilled version instead:
 
-**TODO(dustin):** create this template, consider moving it into git
-
 ```zsh
-cp /proj/hydrosci_ws/FEHM_ws/fehmTutorial/templates/cond.dat ~/FEHM/tutWork/cond/
+cp ~/code/fehmToolkit/tutorial_files/cond.dat ~/FEHM/tutWork/cond/
 ```
 
 ### Anatomy of FEHM input (`.dat`) files
-Open the new `.dat` file in a text editor (e.g. `emacs ~/FEHM/tutWork/cond/cond.dat &`) so we can go over some of the macros found there. Note that macros can be called more than once, with cumulative effect (as is done with `node` and `hflx`). **TODO(dustin):** amend .dat fixture to include multiple node references.
+Open the new `.dat` file in a text editor (e.g. `emacs ~/FEHM/tutWork/cond/cond.dat &`) so we can go over some of the macros found there. Note that macros can be called more than once, with cumulative effect (as is done with `node` and `hflx`).
 
 At this point, it’s probably a good idea to familiarize yourself with [FEHM's User Manual](https://lanl.github.io/FEHM/). Once there, click through to `Macros`, then `cont`, and you’ll find a verbose description of the syntax and usage for the first macro we'll encounter. As we proceed, you should take a moment to look up each macro as they come up.
 
@@ -656,7 +651,7 @@ At this point, it’s probably a good idea to familiarize yourself with [FEHM's 
 The `cont` macro creates AVS-formatted “contour files”, which are saves of the simulation state for all nodes at infrequent intervals. At a minimum, you should specify temperature, pressure, and velocity, though a number of other useful outputs are available as well. Since these files can be quite large, it is best to aim for at most 10-20 of these to be saved during the entire simulation (unless you are planning to build an animation). The save interval is specified at the top, and is currently set to save every 10,000 time steps (the maximum allowed for this simulation), and to create an additional save after 10 million years of simulation time – ensuring that we’ll get 10 contour outputs over the duration of this simulation, plus one for the initial state.
 
 #### Control statements `sol` and `node`
-Next is the `sol` statement, which specifies the type of solution required and designates this example as a conductive simulation. Beyond this is the “node” control statement, which specifies which nodes will be monitored at every time step (temperature and pressures for these will be recorded in the `.out` and `.hist` files). You can locate relevant node numbers visually in GMV or by exploring the grid with `fehmtk` in interactive mode. **TODO(dustin):** create and link to instructions on how to do this.
+Next is the `sol` statement, which specifies the type of solution required and designates this example as a conductive simulation. Beyond this is the “node” control statement, which specifies which nodes will be monitored at every time step (temperature and pressures for these will be recorded in the `.out` and `.hist` files). You can locate relevant node numbers visually in GMV or by exploring the grid with `fehmtk` in [interactive mode](#interactive-analysis).
 
 #### Control statements `time` and `ctrl`
 The `time` macro specifies the duration of the simulation (100 million years in this case), the initial timestep (typically quite small, to ensure stability) and the maximum number of time-steps allowed. After this is the `ctrl` macro, which specifies the parameters for and type of solver, the number of dimensions, and the direction of gravity. This macro also sets the maximum timestep and how rapidly timesteps are allowed to grow; make a note that these reside counterintuitively within `ctrl` rather than `time. Thankfully, most of the parameters in this file are fairly well-calibrated for our use, so many simulation only require altering the two options related to timesteps.
@@ -718,7 +713,7 @@ It is important to note that the conductive simulation did not use pressure at a
 1. Copy over the prefilled initial state (tutorial only)
 
     ```zsh
-    cp /proj/hydrosci_ws/FEHM_ws/fehmTutorial/templates/p15.ini ~/FEHM/tutWork/p15/p15.ini
+    cp ~/code/fehmToolkit/tutorial_files/p15.ini ~/FEHM/tutWork/p15/p15.ini
     ```
 
 After the conductive run, we typically choose more descriptive folder names; in this case “p15” to indicate a permeability of $10^{-15} m^2$ in the aquifer layer. Note that this command also copies over existing rock property and boundary condition files (.rock, .perm, .hflx, etc.), so we only need to regenerate those if we want something to change.
@@ -797,7 +792,7 @@ We need to make a number of changes to the FEHM input file in order to convert i
 1. Reduce the interval between contour output (`.avs`) in the `cont` macro:
     * This is the last number on the first line:
         * `365e7` -> `365e4`
-1. If you are unsure about any of these changes, check what you have against the prefilled template at (**TODO(dustin):** create and link template)
+1. If you are unsure about any of these changes, check what you have against the [prefilled template](https://github.com/UCSC-Hydrogeology/fehmToolkit/blob/main/tutorial_files/p15.dat).
 1. Save the file
 
 That's it! The run is now fully configured and set to perform a coupled simulation.
@@ -831,7 +826,7 @@ TODO - are we implementing these?
 ### Heatout?
 TODO - are we implementing this?
 
-## Interactive analysis with `fehmtk`
+## Interactive analysis
 **TODO(dustin):** write guide on this
 
 ## 3D visualization
