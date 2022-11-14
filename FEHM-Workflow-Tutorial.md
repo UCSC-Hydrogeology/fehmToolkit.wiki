@@ -98,20 +98,77 @@ The "system shell" is a basic programming language for interacting with your com
 1. Try one of the commands (e.g. `lagritl` or `gmvl`) to test it all works.
     1. **Note:** don't run this test from `~/bin`, since that works regardless of your PATH setup!
 
-***
-**TODO(dustin):** Check the .cshrc file to ensure it's still relevant. Update description below as needed.
-
-Alternatively, specifically if you don’t know what a .cshrc file is, simply copy over the template to your home directory, which includes this line and a number of others you might find useful:
-
-```csh
-cp /proj/hydrosci_ws/FEHM_ws/fehmTutorial/templates/.cshrc ~
-```
-
-This template .cshrc file also allows you to use MATLAB on the Linux network. If you are not using the template, simply add `addpackage matlab` to your own .cshrc file instead. Once you have all this set up, close and reopen all terminals so that the changes can take effect.
-***
-
 ## Python setup
-**TODO(dustin):** fill this in with installation instructions for Python, Conda, and `fehmtk`. Should cover the `addpackage` case needed on Linux systems, but also be usable more broadly.
+### Install and configure Anaconda
+To start, we need install install a system for managing virual environments. The option we'll use in this tutorial is [Anaconda](https://www.anaconda.com/).
+
+1. If you are on the UCSC Linux network you do not need to install this yourself, simply run the following to set it up:
+
+    ```zsh
+    module load anaconda3
+    ````
+
+    * If installing elsewhere, simply [download Anaconda](https://www.anaconda.com/products/distribution#Downloads) from the website like any other software.
+
+1. Initialize `conda`, replacing `MY_SHELL` with the name of your shell (i.e. `bash`, `zsh`, etc.):
+
+    ```zsh
+    conda init MY_SHELL
+    ```
+
+    * We worked out the name of your shell previously, in the [System shell](#system-shell) section.
+
+1. Close all terminal windows and reopen for the changes to take effect.
+
+Your prompt should now start with `(base)`, which means that you are currently using your `base` Python environment. In general, it is best to avoid installing any packages into `base`, so you always have something clean to fall back to in case other environments get into a bad state. Instead, create additional environments for each project or use case you have, and install software in those; we'll do this soon.
+
+### Install `fehmtk`
+We'll download the most recent version of `fehmtk` from GitHub and set it up as a Git repository on our local system. We'll do this via the [`git clone` command](https://git-scm.com/docs/git-clone). Git comes pre-installed on most systems, so we should be able to jump right in:
+
+1. Make a new directory to store your copy of code from Github (I'm choosing `code`, but you can choose whatever you like):
+
+    ```zsh
+    mkdir ~/code
+    ```
+
+1. Clone `fehmtk`:
+
+    ```zsh
+    cd ~/code
+    git clone git@github.com:UCSC-Hydrogeology/fehmToolkit.git
+    ```
+
+    * This puts your copy of the code into the current directory, so the `cd` beforehand is important.
+    * (Optional) If you need to set up access to make changes to the main version of `fehmtk`, see the [how-to guide](wiki/Getting-set-up-with-Git-and-GitHub#setting-up-access-to-make-changes) on this. This may also help if you run into errors when running the clone command.
+
+1. Create a new virtual environment with Conda:
+
+    ```zsh
+    conda create -n fehmtk python=3.9
+    ```
+
+1. Activate your new virtual environment:
+
+    ```zsh
+    conda activate fehmtk
+    ```
+
+1. Change directory into the cloned `fehmtk` repository, and install it into your virtual environment:
+
+    ```zsh
+    cd ~/code/fehmToolkit
+    pip install -e ".[all]"
+    ```
+
+1. Test this has all worked by trying to access the `fehmtk` help menu:
+
+    ```zsh
+    fehmtk -h
+    ```
+
+1. Note that, for future sessions, you'll have to activate your environment with `conda activate fehmtk` before using the toolkit.
+
+That's all! You now have a working installation of Python, Anaconda, and `fehmtk`.
 
 ## MATLAB setup
 Before `fehmtk` was developed, most of the processing for FEHM simulations was done in MATLAB. If you need access to these legacy scripts, have a look at the group's [MATLAB Setup Instructions](https://docs.google.com/document/d/1tRGImqU_o8rga1P2xFAAhMv0u1QDgZdscgpCHB6_Kjw/edit?usp=sharing).
