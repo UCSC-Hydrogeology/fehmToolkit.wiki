@@ -62,7 +62,7 @@ You will need current versions of FEHM, LaGrit, GMV, and the `gofehml3` shell sc
 1. Add this folder to your PATH, the process for doing so is described in the section below.
 
 ## System shell
-Now we should understand some basics about your system shell. We'll need this to add the `~/bin` to your system PATH.
+Now we should understand some basics about your system shell. We'll need this to add the `~/bin` to your system PATH, so we can easily access the software we just copied over.
 
 The "system shell" is a basic programming language for interacting with your computer via a terminal. There are many shells, and they have changed over the years. Most are compatible with both Mac and Linux.
 
