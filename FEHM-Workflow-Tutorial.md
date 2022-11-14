@@ -184,7 +184,7 @@ Before `fehmtk` was developed, most of the processing for FEHM simulations was d
 | gmvl | GMV | Mesh generation, Preprocessing, Postprocessing |
 | fehmtk | FEHM Toolkit | Preprocessing, Postprocessing |
 | conda | Anaconda | Python environment and package management |
-| git | Git | Access to `fehmtk`, version control |
+| git | Git | Downloading `fehmtk`, version control |
 | matlab | MATLAB | Legacy toolkit |
 
 # II. Mesh generation
@@ -534,12 +534,16 @@ cp /proj/hydrosci_ws/FEHM_ws/fehmTutorial/templates/nist120-1800.out ~/FEHM
 1. Call `run_from_mesh`:
 
     ```zsh
-    fehmtk run_from_mesh mesh cond ../nist120-1800.out --run_root cond
+    fehmtk run_from_mesh mesh cond ../nist120-1800.out --run_root cond --append_zones top bottom
     ```
 
 This command creates the new directory and copies a number of files from our mesh directory that are necessary to the operation of FEHM. Along the way, these files are renamed to have the same root specified (i.e. `cond.stor`). It also creates a link to the water properties file, and generates a template run configuration file (`config.yaml`, more on this soon).
 
-Have a look at the log printed to the terminal, and familiarize yourself with the specific actions the command took. Note that two zones (`top` and `bottom`) were added to the material zones file; this is done by default and will be useful when we set boundary conditions. Also note the `Suggested next steps:` section, we'll be working through each of these shortly. **TODO(dustin):** link to reference documentation for commands, once it exists.
+Have a look at the log printed to the terminal, and familiarize yourself with the specific actions the command took. Note that two zones (`top` and `bottom`) were added to the material zones file; this is a result of the `--append_zones` option we passed, we typically do this because these zones are often useful when we set boundary conditions.
+
+Next, look at the `fehmtk` [command reference](wiki/Command-reference). This is essentially just a stale copy of the information found in `fehmtk --help`, but it can be useful to see everything all at once.
+
+Lastly, note the `Suggested next steps:` section, we'll be working through each of these shortly.
 
 ## Using `config.yaml`
 One of the files created is `cond/config.yaml`. This is the main file for controling how `fehmtk` operates for this specific run. It is here that we'll specify details like rock properties and boundary conditions. You will usually need to fill out most of this yourself before continuing, but for now let's just have a quick look before copying over a prefilled file:
