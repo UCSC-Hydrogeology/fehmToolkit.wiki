@@ -558,7 +558,7 @@ One of the files created is `cond/config.yaml`. This is the main file for contro
 1. Now copy over the prefilled version to continue the tutorial:
 
     ```zsh
-    cp ~/code/fehmToolkit/tutorial_files/cond_config.yaml ~/tutwork/cond/config.yaml
+    cp ~/code/fehmToolkit/tutorial_files/config_cond.yaml ~/tutwork/cond/config.yaml
     ```
 
 1. Open the new file.
