@@ -504,7 +504,7 @@ For any FEHM simulations to work, we need to specify the fluid properties over t
 Since this is a sizable file, each user typically only keeps one copy of this and creates links to it for each new simulation. For now, copy the lookup table to your FEHM directory:
 
 ```zsh
-cp ~/code/fehmToolkit/tutorial_files/nist120-1800.out ~/FEHM
+cp ~/code/fehmToolkit/tutorial_files/nist120-1800.out ~/tutwork
 ```
 
 ## Making a run directory
