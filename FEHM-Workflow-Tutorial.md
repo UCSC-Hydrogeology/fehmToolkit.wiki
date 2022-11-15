@@ -723,6 +723,12 @@ After the conductive run, we typically choose more descriptive folder names; in 
 Since this is a coupled model, we need to set the fluid flow boundary conditions. For this example, we'll do this for the top of the model domain, leaving the others implicitly as no-flow boundaries. We do this by using `fehmtk flow`, which sets the initial pressure of specific nodes according to the configuration. This is especially convenient when we have sloped surfaces on the top boundary, which may require different pressures, but also works for simpler cases.
 
 1. Open the configuration file for the new run (e.g. `emacs ~/tutwork/p15/config.yaml`)
+1. Add a flow file under `files_config`:
+
+    ```yaml
+      flow: p15.flow
+    ```
+
 1. Add the following block to the end of config:
 
     ```yaml
