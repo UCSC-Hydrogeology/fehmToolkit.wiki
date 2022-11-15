@@ -807,6 +807,8 @@ That's it! The run is now fully configured and set to perform a coupled simulati
 ### Running our coupled restart simulation
 Once the setup is complete, initiating the simulation is exactly the same as it was for our previous run:
 
+Note: this command is currently failing, with a `cannot normalize, stopping` error. **TODO(dustin):** work this out and fix tutorial to avoid this error.
+
 ```zsh
     cd ~/tutwork/p15
     gofehml3
