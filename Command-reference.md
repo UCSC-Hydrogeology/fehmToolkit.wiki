@@ -169,6 +169,7 @@ optional arguments:
                         Space-separated list of fields, only plot these; wrap fields with
                         spaces in double-quotes (default: ['temperature(deg C)', 'total
                         pressure(Mpa)'])
+  --interact            Flag to open an interactive session with data in memory
 ```
 
 # summary
@@ -186,6 +187,7 @@ optional arguments:
   --nodes NODES [NODES ...]
                         Space-separated list of node numbers to inspect (default: nodes in
                         "node" macros in FEHM input file)
+  --interact            Flag to open an interactive session with data in memory
 ```
 
 # compare
@@ -206,6 +208,7 @@ optional arguments:
   --nodes NODES [NODES ...]
                         Space-separated list of node numbers to inspect (default: nodes in
                         "node" macros in FEHM input file)
+  --interact            Flag to open an interactive session with data in memory
 ```
 
 # append_zones
