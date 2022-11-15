@@ -818,25 +818,16 @@ You can track the simulation as described above ([Monitoring processes with `top
 
 # V. Post-processing
 ## Summarizing a simulation with `fehmtk`
-**NOTE** can fill these in here for now, but might consider a wiki page for commands more generally, following software documentation formatting.
-
-### The `history` command
-TODO
-
-### The `summary` command
-TODO
-
-### The `compare` command
-TODO
-
-### Qout/plotT?
-TODO - are we implementing these?
-
-### Heatout?
-TODO - are we implementing this?
+The `summary` and `compare` commands both produce CSVs with detailed output on your grid and model's final state variables. The history command produces plots of the model's properties over time, and can be particularly useful in diagnosing a model while it is still running. Have a look at the [Command reference](wiki/command-reference) for more details on how to run each of these. These commands also support interactive analysis via the `--interact` flag, as described below.
 
 ## Interactive analysis
-**TODO(dustin):** write guide on this
+Some commands, post-processors in particular, support interactive analysis via the `--interact` flag. If this is set, the command will drop into an [IPython](https://ipython.org/) session before exiting, giving you direct access to the data available to that command.
+
+IPython provides you with all of the normal Python functionality, plus [additional commands called "magics"](https://ipython.readthedocs.io/en/stable/interactive/magics.html) that are useful for interactive analysis, such as `%whos` for listing variables or `%ls`/`%pwd` for quick filesystem interactions. These can be invoked with the `%` symbol or without, as long as the command names don't clash with existing variable names.
+
+Much of the important data will be in the form of [Pandas DataFrames](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html), which powerful containers for tabular data. These allow you to slice, interrogate, group, read/write, and otherwise use your data. There is something of a learning curve, but Pandas has some excellent getting-started [tutorials](https://pandas.pydata.org/pandas-docs/stable/getting_started/intro_tutorials/index.html) that you can use to get going with your run data.
+
+You may also come across `fehmtk` specific FEHM objects, which are containers for FEHM data like the `Grid`, `Node`, or `Zone`. Each of these has properties and attributes you can access (e.g. `node.x` or `zone.number`), as well as methods you can use like functions (e.g. `grid.get_nodes_in_outside_zone('top')`). Have a look at the [code on GitHub](https://github.com/UCSC-Hydrogeology/fehmToolkit/tree/main/fehmtk/fehm_objects) to find out what is available on each.
 
 ## 3D visualization
 Simulation output, whether rock properties or temperature/pressure fields, are best visualised in dedicated tools for this purpose. GMV and ParaView are two such tools, both of which are accessible in the lab. We used GMV earlier during grid building, but can also read in properly formatted simulation output for display. ParaView is a more powerful tool, including better control, a nicer display, and functionality for things like partial transparency and movies. Unfortunately, preparing a simulation for display in ParaView is somewhat more time-consuming, and the program itself has a significant learning-curve. Speak with a senior member of the lab to get an idea on how to get started with 3D visualization.
