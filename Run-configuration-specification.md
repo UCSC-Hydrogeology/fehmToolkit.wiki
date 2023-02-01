@@ -143,6 +143,31 @@ Combined conductivity of water and rock, weighted by porosity:
     rock_conductivity   [R]  (numeric)
 ```
 
+#### `porosity_weighted_anisotropic`
+```
+Conductivity set by _porosity_weighted function, with anisotropic scaling applied after.
+    [x_scale * value, y_scale * value, z_scale * value]
+
+    Required params:
+    water_conductivity   (numeric)
+    rock_conductivity    (numeric)
+    x_scale   (numeric)
+    y_scale   (numeric)
+    z_scale   (numeric)
+```
+
+#### `constant_anisotropic`
+```
+Property set as a constant value, with anisotropic scaling applied after.
+    [x_scale * value, y_scale * value, z_scale * value]
+
+    Required params:
+    value     (numeric)
+    x_scale   (numeric)
+    y_scale   (numeric)
+    z_scale   (numeric)
+```
+
 #### `ctr2tcon` (deprecated)
 ```
 Conductivity calculated by inverting a cumulative thermal resistance profile.
@@ -172,6 +197,31 @@ Permeability following an exponential function of void ratio:
     Required params:
     A  (numeric)
     B  (numeric)
+```
+
+#### `void_ratio_exponential_anisotropic`
+```
+Permeability set by _void_ratio_exponential function, with anisotropic scaling applied after.
+    [x_scale * value, y_scale * value, z_scale * value]
+
+    Required params:
+    A         (numeric)
+    B         (numeric)
+    x_scale   (numeric)
+    y_scale   (numeric)
+    z_scale   (numeric)
+```
+
+#### `constant_anisotropic`
+```
+Property set as a constant value, with anisotropic scaling applied after.
+    [x_scale * value, y_scale * value, z_scale * value]
+
+    Required params:
+    value     (numeric)
+    x_scale   (numeric)
+    y_scale   (numeric)
+    z_scale   (numeric)
 ```
 
 ### Compressibility models
