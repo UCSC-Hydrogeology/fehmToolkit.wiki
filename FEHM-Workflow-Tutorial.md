@@ -708,7 +708,7 @@ It is important to note that the conductive simulation did not use pressure at a
 
     ```zsh
     cd ~/tutwork
-    fehmtk run_from_run cond/config.yaml p15 --run_root p15
+    fehmtk run_from_run cond/config.yaml p15 --run_root p15 --reset_zones top
     ```
 
 1. Copy over the prefilled initial state (tutorial only)
@@ -717,7 +717,9 @@ It is important to note that the conductive simulation did not use pressure at a
     cp ~/code/fehmToolkit/tutorial_files/p15.ini ~/tutwork/p15/p15.ini
     ```
 
-After the conductive run, we typically choose more descriptive folder names; in this case “p15” to indicate a permeability of $10^{-15} m^2$ in the aquifer layer. Note that this command also copies over existing rock property and boundary condition files (.rock, .perm, .hflx, etc.), so we only need to regenerate those if we want something to change.
+After the conductive run, we typically choose more descriptive folder names; in this case “p15” to indicate a permeability of $10^{-15} m^2$ in the aquifer layer. Note that this command also brings copies of existing rock property and boundary condition files (.rock, .perm, .hflx, etc.), so we only need to regenerate those if we want something to change.
+
+Finally, note the `--reset_zones top` in the first command. This resets the pressure values in the specified outside zones to whatever they were in the previous run's .ini file. This is important where boundary conditions are being held, as it prevents their pressure values from slowly drifting between runs.
 
 #### Fluid flow boundary conditions
 Since this is a coupled model, we need to set the fluid flow boundary conditions. For this example, we'll do this for the top of the model domain, leaving the others implicitly as no-flow boundaries. We do this by using `fehmtk flow`, which sets the initial pressure of specific nodes according to the configuration. This is especially convenient when we have sloped surfaces on the top boundary, which may require different pressures, but also works for simpler cases.
