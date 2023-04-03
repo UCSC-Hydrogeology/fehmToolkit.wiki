@@ -1,5 +1,5 @@
 # Overview
-There are a combination of technical limitations for our existing initial pressure utilities for setting hydrostatic initial and boundary conditions, which we now believe to be insurmountable for general problem domains. These issues have led to the development of a procedure using FEHM, rather than the continued use of separate utilities (see the how-to guide on [this topic](wiki/Setting-hydrostatic-initial-and-boundary-conditions)).
+There are a combination of technical limitations for our existing initial pressure utilities for setting hydrostatic initial and boundary conditions, which we now believe to be insurmountable for general problem domains. These issues have led to the development of a procedure using FEHM, rather than the continued use of separate utilities (see the [how-to guide on this topic](wiki/Setting-hydrostatic-initial-and-boundary-conditions)).
 
 ## Note on tool names
 * `ipres` is a Matlab utility that has been used for a number of years to solve for hydrostatic initial conditions.
