@@ -7,6 +7,7 @@ Starting point for new users, step-by-step guides for beginners using `fehmtk`
 ## How-to guides
 Recipes for solving common problems.
 * [Getting set up with Git and GitHub](wiki/Getting-set-up-with-Git-and-GitHub)
+* [Setting hydrostatic initial and boundary conditions](wiki/Setting-hydrostatic-initial-and-boundary-conditions)
 
 ## Reference
 Technical documentation of the code and CLI commands.
@@ -15,3 +16,4 @@ Technical documentation of the code and CLI commands.
 
 ## Discussions
 Context regarding the project, key decisions, and why things are done they way they are.
+* [Why deprecate initial_pressure and ipres utilities?](wiki/Why-deprecate-initial_pressure-and-ipres-utilities%3F)
