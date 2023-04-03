@@ -702,7 +702,7 @@ We often want to start additional runs based on the results of previous ones. Th
 ### Setting up a restart simulation
 We will be setting up a restart based on our previous output, and will be converting the conductive solution into initial conditions coupled simulation to treat both heat and fluid flow.
 
-It is important to note that the conductive simulation did not use pressure at all. So, while the output files (`.fin`, `.avs`) include pressure information, you should remember that these numbers are not meaningful. Instead, we should use a hydrostatic pressure state that is consistent with the temperature values we just determined. Arriving at these hydrostatic conditions is usually a multi-step process (described here **TODO(dustin):** link HOWTO), but for this tutorial we will copy over a prefilled initial state instead.
+It is important to note that the conductive simulation did not use pressure at all. So, while the output files (`.fin`, `.avs`) include pressure information, you should remember that these numbers are not meaningful. Instead, we should use a hydrostatic pressure state that is consistent with the temperature values we just determined. Arriving at these hydrostatic conditions is usually a multi-step process (described in [a separate how-to doc](wiki/Setting-hydrostatic-initial-and-boundary-conditions)), but for this tutorial we will copy over a prefilled initial state instead.
 
 1. Create a new directory from a previous run:
 
@@ -808,8 +808,6 @@ That's it! The run is now fully configured and set to perform a coupled simulati
 
 ### Running our coupled restart simulation
 Once the setup is complete, initiating the simulation is exactly the same as it was for our previous run:
-
-Note: this command is currently failing, with a `cannot normalize, stopping` error. **TODO(dustin):** work this out and fix tutorial to avoid this error.
 
 ```zsh
     cd ~/tutwork/p15
