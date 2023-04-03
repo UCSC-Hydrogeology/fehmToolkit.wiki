@@ -1,4 +1,4 @@
-Description of problem, why we need it, what results are used for (models + post-processing). Why not a single tool (link to discussion doc)?
+Description of problem, why we need it, what results are used for (models + post-processing). Why not a single tool? Link to [Why deprecate initial_pressure and ipres utilities?](wiki/Why-deprecate-initial_pressure-and-ipres-utilities%3F)
 
 # Overview of procedure
 Bullet point overview, high level describing each run while omitting details like specific commands.
