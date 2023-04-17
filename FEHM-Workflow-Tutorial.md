@@ -501,10 +501,10 @@ We generally refer to two different types of simulations when we work in FEHM: *
 ## Fluid properties
 For any FEHM simulations to work, we need to specify the fluid properties over the pressure and temperature ranges relevant to our problem. Since the subseafloor environment is something of a special case, we need to use a lookup table with the right property ranges, derived from NIST property tables. Other lookup tables can be generated for different property ranges, but the group uses a general one that works for most applications.
 
-Since this is a sizable file, each user typically only keeps one copy of this and creates links to it for each new simulation. For now, copy the lookup table to your FEHM directory:
+Since this is a sizable file, each user typically only keeps one copy of this and creates links to it for each new simulation. For now, create a link to the lookup table in your FEHM directory (linking avoids having to make an explicit copy, and saves space):
 
 ```zsh
-cp ~/code/fehmToolkit/tutorial_files/nist120-1800.out ~/tutwork
+ln -s ~/code/fehmToolkit/tutorial_files/nist120-1800.out ~/tutwork/nist120-1800.out
 ```
 
 ## Making a run directory
