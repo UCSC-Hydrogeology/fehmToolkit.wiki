@@ -35,11 +35,17 @@ First we need a grid. If you have your own already, you can skip this section, o
     cp ~/code/fehmToolkit/tutorial_files/box.lgi ~/work/mesh/box.lgi
     ```
 
-1. Run LaGriT to creat the mesh:
+1. Run LaGriT to create the mesh:
 
     ```zsh
     cd ~/work/mesh
     lagritl < box.lgi
+    ```
+
+1. Make a link to the water properties lookup file:
+
+    ```zsh
+    ln -s ~/code/fehmToolkit/tutorial_files/nist120-1800.out ~/work/nist120-1800.out
     ```
 
 # First run
