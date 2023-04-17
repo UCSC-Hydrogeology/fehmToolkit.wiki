@@ -24,6 +24,24 @@ The following is a high-level overview of the procedure:
     1. Set permeability according to research needs.
         * Note: high permeability zones may need additional runs with intermediate values to "ease into" the change.
 
+# Mesh setup
+First we need a grid. If you have your own already, you can skip this section, otherwise the following steps will get you set up with the tutorial grid.
+
+1. Create a working directory and copy the LaGriT input from `fehmToolkit`:
+
+    ```zsh
+    mkdir ~/work
+    mkdir ~/work/mesh
+    cp ~/code/fehmToolkit/tutorial_files/box.lgi ~/work/mesh/box.lgi
+    ```
+
+1. Run LaGriT to creat the mesh:
+
+    ```zsh
+    cd ~/work/mesh
+    lagritl < box.lgi
+    ```
+
 # First run
     * $T$ constant for top and bottom zones (enforced with `hflx` macro)
     * $P$ constant at a single node (enforced with `pres` macro)
