@@ -48,7 +48,28 @@ First we need a grid. If you have your own already, you can skip this section, o
     ln -s ~/code/fehmToolkit/tutorial_files/nist120-1800.out ~/work/nist120-1800.out
     ```
 
-# First run
+# Cold hydrostatic runs
+We start by making a new run directory from our mesh using `fehmtk`. After, we will create configuration for a cold hydrostatic run and start FEHM.
+
+## Create a cold run directory
+
+1. Activate `fehmtk`.
+
+    ```zsh
+    cd ~/work
+    conda activate fehmtk
+    ```
+
+1. Create a new run, appending top and bottom zones:
+
+    ```zsh
+    fehmtk run_from_mesh mesh cold nist120-1800.out --run_root cold --append_zones top bottom
+    ```
+
+## Configure the cold run
+
+**TODO** configure rock properties with config file, set up FEHM config with dat file
+
     * $T$ constant for top and bottom zones (enforced with `hflx` macro)
     * $P$ constant at a single node (enforced with `pres` macro)
         * TODO: consider a utility to set for all nodes at the modal z value in top zone
