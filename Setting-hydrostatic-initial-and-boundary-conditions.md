@@ -128,12 +128,14 @@ Now we need to set up the FEHM input file specifically for a cold hydrostatic ru
 
     ```
     flow
-    144259 144259 1 26.0 -2.00000 0.25
+    221 221 1 26.0 -2.00000 0.25
     0
     ```
 
-    * TODO pick a pressure value and node
-    * The example above sets node 144259 to $26 MPa$ at $2{\degree}C$.
+    * The example above sets node 221 to $26 MPa$ at $2{\degree}C$.
+    * Take care with the pressure you select here.
+        * The pressure should be selected according to research needs.
+        * Ensure that the value will not result in hydrostatic pressures above or below it to go out of bounds of your lookup table.
     * Ensure the fluid temperature matches that set in the initial conditions.
     * Note that you may need to adjust the final parameter (0.25 here) if your grid spacing is significantly different the tutorial grid.
 
@@ -154,6 +156,27 @@ Now we need to set up the FEHM input file specifically for a cold hydrostatic ru
     21.  50.  997.   0.0   -0.45  0.23   0.0  4.2e-03  5.5e-04  0. 0.
     0.1  20.  1.29   0.     0.    2.5   0.     0.1     2.e-4   0. 0.
     ```
+
+1. _Replace_ the existing `perm` macro with one setting a constant value.
+
+    ```
+    perm
+    1 0 0 1.0e-15 1.0e-15 1.0e-15
+    0
+    ```
+
+    * By replacing the reference to `cold.perm`, FEHM will ignore the values there entirely, using this constant value instead.
+
+### Run FEHM
+
+
+***
+TODO: review below, include necessary context in steps above or create new discussion
+
+TODO: write instructions for running FEHM
+
+TODO: copy file to mundu and test on box grid.
+
 
     * $T$ constant for top and bottom zones (enforced with `hflx` macro)
     * $P$ constant at a single node (enforced with `pres` macro)
