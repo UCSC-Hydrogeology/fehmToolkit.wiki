@@ -167,6 +167,8 @@ Now we need to set up the FEHM input file specifically for a cold hydrostatic ru
 
     * By replacing the reference to `cold.perm`, FEHM will ignore the values there entirely, using this constant value instead.
 
+1. Replace the comment at the top of the file with one that describes the run.
+
 ### Run FEHM
 
 
