@@ -68,7 +68,31 @@ We start by making a new run directory from our mesh using `fehmtk`. After, we w
 
 ## Configure the cold run
 
-**TODO** configure rock properties with config file, set up FEHM config with dat file
+### Assign rock properties
+We need to modify the generated `config.yaml` file to assign rock properties. Our goal is to set most rock properties according to research needs, but use a single low value for permeability everywhere. We will also omit any flow or heat flux configuration for this run.
+
+1. Open `~/work/cold/config.yaml` in your text editor.
+1. Open `~/code/fehmToolkit/tutorial_files/hydrostat/config_cold.yaml` in your text editor to use as a reference.
+    * The values here are for the tutorial grid, but the format can be a guide even when using your own grid.
+1. Remove the `OPTIONAL` top-level configs and their nested values.
+    * This includes `heat_flux_config`, `flow_config`, and others.
+    * We only want to keep `rock_properties_config`, `files_config`, and their nested values.
+1. Remove the `OPTIONAL` entries in the `files_config`.
+    * This should be `flow`, `heat_flux`, and `initial_conditions`.
+    * None of these apply to this run.
+1. Delete the `REQUIRED__` prefix from all remaining keys.
+    * Tip: find and replace in your text editor may help here.
+1. Fill in the `rock_properties_config` with appropriate values.
+    * See the [Run configuration specification](https://github.com/UCSC-Hydrogeology/fehmToolkit/wiki/run-configuration-specification#rock-properties-config-required) for supported property configs and syntax.
+    * If using the tutorial grid, you can copy the entire `rock_properties_config` directly from the `config_cold.yaml` reference file.
+1. Save `config.yaml` once everything is set correctly.
+1. Run `rock_properties`
+
+    ```zsh
+    fehmtk rock_properties ~/work/cold/config.yaml
+    ```
+
+### Configure FEHM input
 
     * $T$ constant for top and bottom zones (enforced with `hflx` macro)
     * $P$ constant at a single node (enforced with `pres` macro)
