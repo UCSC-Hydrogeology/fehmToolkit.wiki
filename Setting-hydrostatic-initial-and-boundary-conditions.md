@@ -69,11 +69,12 @@ We start by making a new run directory from our mesh using `fehmtk`. After, we w
 ## Configure the cold run
 
 ### Assign rock properties
-We need to modify the generated `config.yaml` file to assign rock properties. Our goal is to set most rock properties according to research needs, but use a single low value for permeability everywhere. We will also omit any flow or heat flux configuration for this run.
+We need to modify the generated `config.yaml` file to assign rock properties. Our goal is to set most rock properties according to research needs, but we will override the permeabilty with a single low value everywhere. We will also omit any flow or heat flux configuration for this run.
 
 1. Open `~/work/cold/config.yaml` in your text editor.
+    * This is the file we will modify.
 1. Open `~/code/fehmToolkit/tutorial_files/hydrostat/config_cold.yaml` in your text editor to use as a reference.
-    * The values here are for the tutorial grid, but the format can be a guide even when using your own grid.
+    * The values here are for the tutorial grid, but the format can be a guide even when using your own.
 1. Remove the `OPTIONAL` top-level configs and their nested values.
     * This includes `heat_flux_config`, `flow_config`, and others.
     * We only want to keep `rock_properties_config`, `files_config`, and their nested values.
@@ -85,6 +86,7 @@ We need to modify the generated `config.yaml` file to assign rock properties. Ou
 1. Fill in the `rock_properties_config` with appropriate values.
     * See the [Run configuration specification](https://github.com/UCSC-Hydrogeology/fehmToolkit/wiki/run-configuration-specification#rock-properties-config-required) for supported property configs and syntax.
     * If using the tutorial grid, you can copy the entire `rock_properties_config` directly from the `config_cold.yaml` reference file.
+    * Note that we will override the permeability in the FEHM input file, so what we set here is somewhat arbitrary.
 1. Save `config.yaml` once everything is set correctly.
 1. Run `rock_properties`
 
@@ -93,6 +95,65 @@ We need to modify the generated `config.yaml` file to assign rock properties. Ou
     ```
 
 ### Configure FEHM input
+Now we need to set up the FEHM input file specifically for a cold hydrostatic run. This entails leaving all boundaries closed to heat and fluid flow, setting the same temperature and permeabilty everywhere, and fixing a single node to a known pressure. The rest of the domain will then equilibrate to hydrostatic pressures around the one we have chosen.
+
+1. Open `~/work/cold/cold.dat` in your text editor.
+    * This is the file we will modify.
+1. Open `~/code/fehmToolkit/tutorial_files/hydrostat/cold.dat` in your text editor to use as a reference.
+    * The values here are for the tutorial grid, but the format can be a guide even when using your own.
+1. Replace the `init` macro with `pres`:
+
+    ```
+    pres
+    1 0 0 50.0 2.0 1
+    0
+    ```
+
+    * This initialises the entire domain to the same starting pressure and temperature ($50\ MPa$ and $2{\degree}C$ in the example, respectively).
+
+1. Add a `hflx` macro to apply constant temperature boundaries at the top and bottom:
+
+    ```
+    hflx
+    -4 0 0 2.0 1.e6
+    -5 0 0 2.0 1.e6
+    0
+    ```
+
+    * This example sets constant temperature boundaries in zone 4 and 5.
+    * Ensure the zone numbers refer to the top and bottom zones appended to the in the `_material.zone` file.
+    * Ensure the fluid temperature matches that set in the initial conditions.
+
+1. Add a `flow` macro to set a single node to a predetermined pressure:
+
+    ```
+    flow
+    144259 144259 1 26.0 -2.00000 0.25
+    0
+    ```
+
+    * TODO pick a pressure value and node
+    * The example above sets node 144259 to $26 MPa$ at $2{\degree}C$.
+    * Ensure the fluid temperature matches that set in the initial conditions.
+    * Note that you may need to adjust the final parameter (0.25 here) if your grid spacing is significantly different the tutorial grid.
+
+1. Set `sol` for a coupled run:
+
+    ```
+    sol
+    1 -1
+    ```
+
+1. Replace the `ctrl` and `time` macros with appropriate values for a coupled run with slow fluid flow.
+    * The reference file contains sensible default values.
+1. Add an equation of state macro to use the water properties lookup file:
+
+    ```
+    eos
+    5  0  0
+    21.  50.  997.   0.0   -0.45  0.23   0.0  4.2e-03  5.5e-04  0. 0.
+    0.1  20.  1.29   0.     0.    2.5   0.     0.1     2.e-4   0. 0.
+    ```
 
     * $T$ constant for top and bottom zones (enforced with `hflx` macro)
     * $P$ constant at a single node (enforced with `pres` macro)
