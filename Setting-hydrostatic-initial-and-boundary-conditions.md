@@ -185,7 +185,7 @@ Now we need to set up the FEHM input file specifically for a cold hydrostatic ru
 ## (Optional) Additional cold runs
 Results from the previous are sufficient as a basis for the warm hydrostat runs. This section is useful if you want to use the cold hydrostat as a point of comparison for research runs.
 
-We selected a fairly moderate permeability for the previous run in order to ensure a fast equilibration to hydrostatic conditions. This may unfortunately also lead to minimal convection, so it is prudent to perform additional runs with lower values.
+We selected a fairly moderate permeability for the previous run in order to ensure a fast equilibration to hydrostatic conditions. It is possible that this could allow some fluid flow to remain, so we can perform additional runs with lower values to be confident that we have achieved hydrostatic conditions. We should also check at this point to ensure that our rock properties are set according to research needs.
 
 1. Create a new run, based on the previous:
 
@@ -195,6 +195,7 @@ We selected a fairly moderate permeability for the previous run in order to ensu
 
 1. Open `cold_restart_1/config.yaml` in your text editor.
     1. Modify the rock properties (other than permeability) according to research needs. This ensures that results for e.g. sediment are comparable to research runs.
+    1. If using the tutorial grid, just check that the values used seem reasonable.
 1. Run `rock_properties`:
 
     ```zsh
