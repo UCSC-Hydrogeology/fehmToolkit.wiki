@@ -75,7 +75,7 @@ We need to modify the generated `config.yaml` file to assign rock properties. Ou
 1. Open `~/work/cold/config.yaml` in your text editor.
     * This is the file we will modify.
 1. Open `~/code/fehmToolkit/tutorial_files/hydrostat/config_cold.yaml` in your text editor to use as a reference.
-    * The values here are for the tutorial grid, but the format can be a guide even when using your own.
+    * These values are for the tutorial grid, but the format can be a guide even when using your own.
 1. Remove the `OPTIONAL` top-level configs and their nested values.
     * This includes `heat_flux_config`, `flow_config`, and others.
     * We only want to keep `rock_properties_config`, `files_config`, and their nested values.
@@ -103,7 +103,7 @@ Now we need to set up the FEHM input file specifically for a cold hydrostatic ru
 1. Open `~/work/cold/cold.dat` in your text editor.
     * This is the file we will modify.
 1. Open `~/code/fehmToolkit/tutorial_files/hydrostat/cold.dat` in your text editor to use as a reference.
-    * The values here are for the tutorial grid, but the format can be a guide even when using your own.
+    * These values are for the tutorial grid, but the format can be a guide even when using your own.
 1. Replace the `init` macro with `pres`:
 
     ```
@@ -247,11 +247,58 @@ We will modify the run configuration to add the basal heat flow and add an open 
 
 ### Basal heat flow
 
-TODO
+1. Open `~/work/warm/config.yaml` in your text editor.
+1. Fill in the `heat_flux_config` with appropriate values.
+    * See the [Run configuration specification](https://github.com/UCSC-Hydrogeology/fehmToolkit/wiki/run-configuration-specification#heat-flux-config-optional) for supported property configs and syntax.
+    * If using the tutorial grid, copy the following config:
 
-### Open flow seafloor
+        ```yaml
+        heat_flux_config:
+          boundary_configs:
+          - boundary_model:
+              kind: crustal_age
+              params:
+                crustal_age_sign: 1
+                crustal_age_dimension: x
+                spread_rate_mm_per_year: 28.57
+                coefficient_MW: 0.367E-6
+                boundary_distance_to_ridge_m: 60000
+            outside_zones: ['bottom']
+        ```
 
-TODO
+    * Refer to `~/code/fehmToolkit/tutorial_files/hydrostat/config_warm.yaml` if anything is unclear.
+1. Save `config.yaml` once everything is set correctly.
+1. Run `heat_flux`:
+
+    ```zsh
+    fehmtk heat_flux ~/work/warm/config.yaml
+    ```
+
+### Open fluid flow seafloor boundary
+
+1. Open `~/work/warm/config.yaml` in your text editor.
+1. Fill in the `flow_config` with appropriate values.
+    * See the [Run configuration specification](https://github.com/UCSC-Hydrogeology/fehmToolkit/wiki/run-configuration-specification#flow-config-optional) for supported property configs and syntax.
+    * If using the tutorial grid, copy the following config:
+
+        ```yaml
+        flow_config:
+          boundary_configs:
+          - boundary_model:
+              kind: open_flow
+              params:
+                aiped_to_volume_ratio: 1.0e-08
+                input_fluid_temp_degC: 2
+            outside_zones: [top]
+        ```
+
+    * Refer to `~/code/fehmToolkit/tutorial_files/hydrostat/config_warm.yaml` if anything is unclear.
+1. Save `config.yaml` once everything is set correctly.
+1. Run `flow`:
+
+    ```zsh
+    fehmtk flow ~/work/warm/config.yaml
+    ```
 
 ## Remove boundary conditions from FEHM input
 
