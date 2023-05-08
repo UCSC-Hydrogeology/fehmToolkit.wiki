@@ -171,6 +171,7 @@ Now we need to set up the FEHM input file specifically for a cold hydrostatic ru
     * By replacing the reference to `cold.perm`, FEHM will ignore the values there entirely, using this constant value instead.
 
 1. Replace the comment at the top of the file with one that describes the run.
+1. Save the file.
 
 ## Run FEHM
 1. With the configuration set, run FEHM as normal:
@@ -205,6 +206,7 @@ We selected a fairly moderate permeability for the previous run in order to ensu
 
 1. Open `cold_restart_1/cold_restart_1.dat` in your text editor.
     1. Modify the `perm` macro with a ~100x lower permeabilty, e.g. $10^{-17}$.
+    1. Save the file.
 1. Run `FEHM`, monitor until complete:
 
     ```zsh
@@ -266,7 +268,7 @@ We will modify the run configuration to add the basal heat flow and add an open 
             outside_zones: ['bottom']
         ```
 
-    * Refer to `~/code/fehmToolkit/tutorial_files/hydrostat/config_warm.yaml` if anything is unclear.
+1. Refer to `~/code/fehmToolkit/tutorial_files/hydrostat/config_warm.yaml` if anything is unclear.
 1. Save `config.yaml` once everything is set correctly.
 1. Run `heat_flux`:
 
@@ -292,7 +294,7 @@ We will modify the run configuration to add the basal heat flow and add an open 
             outside_zones: [top]
         ```
 
-    * Refer to `~/code/fehmToolkit/tutorial_files/hydrostat/config_warm.yaml` if anything is unclear.
+1. Refer to `~/code/fehmToolkit/tutorial_files/hydrostat/config_warm.yaml` if anything is unclear.
 1. Save `config.yaml` once everything is set correctly.
 1. Run `flow`:
 
@@ -300,25 +302,52 @@ We will modify the run configuration to add the basal heat flow and add an open 
     fehmtk flow ~/work/warm/config.yaml
     ```
 
-## Remove boundary conditions from FEHM input
+## Set boundary conditions in FEHM input
+Now that we have the new boundary condition files, we need to set them in the FEHM input file. We will also need to remove the previous boundary conditions.
 
-TODO
+1. Open `~/work/warm/warm.dat` in your text editor.
+1. Remove the `pres` macro and its values.
+    * This is a restart run based on the previous, so we don't need to set the initial conditions here.
+1. Set permeability to $10^{-15}$, if it isn't already.
+1. In the `hflx` macro, remove the line referring to the bottom boundary.
+    * For the tutorial grid, the line to remove looks like this:
+
+        ```
+        -5 0 0 2.0 1.e6
+        ```
+    * _Keep_ the line referring to the top boundary, we still need this.
+
+1. Add a second instance of the `hflx` macro for the file we generated from our config:
+    
+    ```
+    hflx
+    file
+    warm.hflx
+    ```
+
+1. Remove the existing `flow` macro and its values.
+    * This previously held the pressure constant at a single node.
+
+1. Add a new `flow` macro statement for the file we generated from our config:
+
+    ```
+    flow
+    file
+    warm.flow
+    ```
+
+1. Update the comment at the top of the file to one that describes the run.
+1. Refer to `~/code/fehmToolkit/tutorial_files/hydrostat/warm.dat` if anything is unclear.
+1. Save the file.
 
 
 ## FEHM runs
 
-TODO (includes restarts)
+TODO: copy FEHM run instructions from above.
+TODO: discuss restart runs, required in this case since moderate permeabilty makes convection possible. Use notes below for this.
 
-***
-
-    * Normal heat input at bottom (use heat_in to set this)
-    * Permeability set uniform everywhere, choose moderate value (e.g., 10-15 m2, same as previous)
-    * Use CH as initial condition, but to do this, need to manually create an IAP file BEFORE running mkfehmdir. This will lock the seafloor pressure as desired.
-
-
-Use the initial CH simulation, with permeability 10-15 m2, as an initial condition to run a warm hydrostatic (WH) simulation. This requires removing the constant-T lower boundary and applying an appropriate amount of heat input at the base. Moderate permeability is needed to allow excess pressures created by adding heat at the base to escape, but will result in sluggish convection, so not hydrostatic (yet). We also fix seafloor pressures to be those from the (stable) CH simulation, using the flow macro to keep these constant in the new WH simulation.
-- Restart WH simulation with lower permeability throughout, 10-17 m2. This should get close to a truly hydrostatic case. Confirm this with one more restart, with permeability everywhere of 10-19 m2. [NB: A utility to compare P and/or T conditions between simulations will help with verifying that we have achieved the desired, stable, WH conditions.]
-- Phil had previously suggested that we could go straight to the WH simulation from scratch, without running CH first. The problem with this is that even with careful application of pres and flow macros, we can end up with seafloor pressures from the WH case that are not right because they tend to drift a bit. It is better to start with CH, then use that simulation to fix seafloor pressures for the WH case and going forward to all other simulations. 
+Moderate permeability is needed to allow excess pressures created by adding heat at the base to escape, but will result in sluggish convection, so not hydrostatic (yet).
+- Restart WH simulation with lower permeability throughout, 10-17 m2. This should get close to a truly hydrostatic case. Confirm this with one more restart, with permeability everywhere of 10-19 m2.
 
 # 3. Research runs
     * P and T constant at top only (enforced with flow and hflx macros)
