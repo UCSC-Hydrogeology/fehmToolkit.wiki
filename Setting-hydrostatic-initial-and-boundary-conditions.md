@@ -48,7 +48,8 @@ First we need a grid. If you have your own already, you can skip this section, o
     ln -s ~/code/fehmToolkit/tutorial_files/nist120-1800.out ~/work/nist120-1800.out
     ```
 
-# Cold hydrostatic runs
+# 1. Cold hydrostatic runs
+
 We start by making a new run directory from our mesh using `fehmtk`. After, we will create configuration for a cold hydrostatic run and start FEHM.
 
 ## Create a cold run directory
@@ -190,7 +191,7 @@ We selected a fairly moderate permeability for the previous run in order to ensu
 1. Create a new run, based on the previous:
 
     ```zsh
-    fehmtk run_from_run cold/config.yaml cold_restart_1 --run_root cold_restart_1 --reset_zones top bottom
+    fehmtk run_from_run cold/config.yaml cold_restart_1 --run_root cold_restart_1
     ```
 
 1. Open `cold_restart_1/config.yaml` in your text editor.
@@ -214,7 +215,52 @@ We selected a fairly moderate permeability for the previous run in order to ensu
 1. Compare the output against the prevous run with `fehmtk` or other tools.
 1. Repeat, lower permeability until the results are stable enough for your purposes.
 
-# Second run
+# 2. Warm hydrostatic runs
+
+We will use our cold hydrostatic run as a basis for the warm hydrostat. This provides a starting point that is already close to the warm hydrostat we want, and it provides appropriate cold hydrostatic pressures that we will hold fixed for the top boundary condition.
+
+This run makes two significant deviations from the previous. First, we add basal heat flow to the model and remove the fixed temperature boundary condition at the bottom of the domain. Second, we add a fixed pressure boundary at the top and remove the fixed pressure constraint at the single node we had used to generate the cold hydrostat. Together, these modifications allow the temperatures to approach thermal equilibrium, and shift the reference point for pressure to that of the cold seafloor.
+
+## Create a warm run directory
+
+1. Activate `fehmtk`:
+
+    ```zsh
+    cd ~/work
+    conda activate fehmtk
+    ```
+
+1. Create a new run, based on the cold hydrostatic runs:
+
+    ```zsh
+    fehmtk run_from_run cold/config.yaml warm --run_root warm
+    ```
+
+    * **Note:** if you ran additional cold hydrostatic runs for stability, use one of these as a base instead.
+
+## Configure heat and fluid flow
+
+We will modify the run configuration to add the basal heat flow and add an open flow boundary at the top of the domain.
+
+### Basal heat flow
+
+TODO
+
+### Open flow seafloor
+
+TODO
+
+## Remove boundary conditions from FEHM input
+
+TODO
+
+
+## FEHM runs
+
+TODO (includes restarts)
+
+***
+
     * Normal heat input at bottom (use heat_in to set this)
     * Permeability set uniform everywhere, choose moderate value (e.g., 10-15 m2, same as previous)
     * Use CH as initial condition, but to do this, need to manually create an IAP file BEFORE running mkfehmdir. This will lock the seafloor pressure as desired.
@@ -224,7 +270,7 @@ Use the initial CH simulation, with permeability 10-15 m2, as an initial conditi
 - Restart WH simulation with lower permeability throughout, 10-17 m2. This should get close to a truly hydrostatic case. Confirm this with one more restart, with permeability everywhere of 10-19 m2. [NB: A utility to compare P and/or T conditions between simulations will help with verifying that we have achieved the desired, stable, WH conditions.]
 - Phil had previously suggested that we could go straight to the WH simulation from scratch, without running CH first. The problem with this is that even with careful application of pres and flow macros, we can end up with seafloor pressures from the WH case that are not right because they tend to drift a bit. It is better to start with CH, then use that simulation to fix seafloor pressures for the WH case and going forward to all other simulations. 
 
-# Third run
+# 3. Research runs
     * P and T constant at top only (enforced with flow and hflx macros)
     * Normal heat input at bottom (same as previous)
     * Permeability set according to research needs (rerun rock_properties)
