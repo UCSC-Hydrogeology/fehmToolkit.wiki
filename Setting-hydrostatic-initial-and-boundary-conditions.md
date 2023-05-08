@@ -219,7 +219,10 @@ We selected a fairly moderate permeability for the previous run in order to ensu
 
 We will use our cold hydrostatic run as a basis for the warm hydrostat. This provides a starting point that is already close to the warm hydrostat we want, and it provides appropriate cold hydrostatic pressures that we will hold fixed for the top boundary condition.
 
-This run makes two significant deviations from the previous. First, we add basal heat flow to the model and remove the fixed temperature boundary condition at the bottom of the domain. Second, we add a fixed pressure boundary at the top and remove the fixed pressure constraint at the single node we had used to generate the cold hydrostat. Together, these modifications allow the temperatures to approach thermal equilibrium, and shift the reference point for pressure to that of the cold seafloor.
+This run makes two significant deviations from the previous. Together, these modifications allow the temperatures to approach thermal equilibrium, and shift the reference point for pressure to that of the cold seafloor.
+
+1. We add basal heat flow to the model and remove the fixed temperature boundary condition at the bottom of the domain.
+2. We add a fixed pressure boundary at the top and remove the fixed pressure constraint at the single node we had used to generate the cold hydrostat.
 
 ## Create a warm run directory
 
