@@ -195,6 +195,12 @@ We selected a fairly moderate permeability for the previous run in order to ensu
 
 1. Open `cold_restart_1/config.yaml` in your text editor.
     1. Modify the rock properties (other than permeability) according to research needs. This ensures that results for e.g. sediment are comparable to research runs.
+1. Run `rock_properties`:
+
+    ```zsh
+    fehmtk rock_properties ~/work/cold_restart_1/config.yaml
+    ```
+
 1. Open `cold_restart_1/cold_restart_1.dat` in your text editor.
     1. Modify the `perm` macro with a ~100x lower permeabilty, e.g. $10^{-17}$.
 1. Run `FEHM`, monitor until complete:
