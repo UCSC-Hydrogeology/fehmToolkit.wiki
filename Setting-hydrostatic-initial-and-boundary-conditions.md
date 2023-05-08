@@ -88,7 +88,7 @@ We need to modify the generated `config.yaml` file to assign rock properties. Ou
     * If using the tutorial grid, you can copy the entire `rock_properties_config` directly from the `config_cold.yaml` reference file.
     * Note that we will override the permeability in the FEHM input file, so what we set here is somewhat arbitrary.
 1. Save `config.yaml` once everything is set correctly.
-1. Run `rock_properties`
+1. Run `rock_properties`:
 
     ```zsh
     fehmtk rock_properties ~/work/cold/config.yaml
@@ -183,7 +183,7 @@ Now we need to set up the FEHM input file specifically for a cold hydrostatic ru
 1. Use `fehmtk` or separate tools to check that the output is as expected (constant temperature, hydrostatic pressures).
 
 ## (Optional) Additional cold runs
-Results from the previous are sufficient as a basis for the warm hydrostat runs. This section is useful if you want to use the cold hydrostat as a point of comparrison for research runs.
+Results from the previous are sufficient as a basis for the warm hydrostat runs. This section is useful if you want to use the cold hydrostat as a point of comparison for research runs.
 
 We selected a fairly moderate permeability for the previous run in order to ensure a fast equilibration to hydrostatic conditions. This may unfortunately also lead to minimal convection, so it is prudent to perform additional runs with lower values.
 
