@@ -53,7 +53,7 @@ We start by making a new run directory from our mesh using `fehmtk`. After, we w
 
 ## Create a cold run directory
 
-1. Activate `fehmtk`.
+1. Activate `fehmtk`:
 
     ```zsh
     cd ~/work
@@ -95,7 +95,9 @@ We need to modify the generated `config.yaml` file to assign rock properties. Ou
     ```
 
 ### Configure FEHM input
-Now we need to set up the FEHM input file specifically for a cold hydrostatic run. This entails leaving all boundaries closed to heat and fluid flow, setting the same temperature and permeabilty everywhere, and fixing a single node to a known pressure. The rest of the domain will then equilibrate to hydrostatic pressures around the one we have chosen.
+Now we need to set up the FEHM input file specifically for a cold hydrostatic run.
+* **Cold:** We start by setting the same temperature everywhere, with constant temperature boundaries at the top and bottom to ensure the entire domain stays at the same low temperature.
+* **Hydrostatic:** We leave all boundaries closed to fluid flow and fix a single node to a known pressure. Setting a low fixed permeability everywhere allows the rest of the domain to then equilibrate to hydrostatic pressures around the fixed node.
 
 1. Open `~/work/cold/cold.dat` in your text editor.
     * This is the file we will modify.
@@ -146,7 +148,7 @@ Now we need to set up the FEHM input file specifically for a cold hydrostatic ru
     1 -1
     ```
 
-1. Replace the `ctrl` and `time` macros with appropriate values for a coupled run with slow fluid flow.
+1. Replace the `ctrl` and `time` macros with appropriate values for a coupled run with limited fluid flow.
     * The reference file contains sensible default values.
 1. Add an equation of state macro to use the water properties lookup file:
 
@@ -169,27 +171,41 @@ Now we need to set up the FEHM input file specifically for a cold hydrostatic ru
 
 1. Replace the comment at the top of the file with one that describes the run.
 
-### Run FEHM
+## Run FEHM
+1. With the configuration set, run FEHM as normal:
 
+    ```zsh
+    cd ~/work/cold
+    gofehml3
+    ```
 
-***
-TODO: review below, include necessary context in steps above or create new discussion
+1. Monitor the run and check the outputs when it completes successfully.
+1. Use `fehmtk` or separate tools to check that the output is as expected (constant temperature, hydrostatic pressures).
 
-TODO: write instructions for running FEHM
+## (Optional) Additional cold runs
+Results from the previous are sufficient as a basis for the warm hydrostat runs. This section is useful if you want to use the cold hydrostat as a point of comparrison for research runs.
 
-TODO: copy file to mundu and test on box grid.
+We selected a fairly moderate permeability for the previous run in order to ensure a fast equilibration to hydrostatic conditions. This may unfortunately also lead to minimal convection, so it is prudent to perform additional runs with lower values.
 
+1. Create a new run, based on the previous:
 
-    * $T$ constant for top and bottom zones (enforced with `hflx` macro)
-    * $P$ constant at a single node (enforced with `pres` macro)
-        * TODO: consider a utility to set for all nodes at the modal z value in top zone
-    * Permeability set to a moderate value everywhere (e.g. $10^{-15} m^2$) with `rock_properties` utility
+    ```zsh
+    fehmtk run_from_run cold/config.yaml cold_restart_1 --run_root cold_restart_1 --reset_zones top bottom
+    ```
 
-Run a fully-coupled, cold simulation, with temperatures held constant and identical at top (seafloor) and bottom of the domain. By doing this, and adding no heat at the base, we end up with a simulation domain that has the same temperature throughout, and FEHM calculates pressures accordingly. 
-- The initial simulation, starting from "scratch" (with no initial conditions from another simulation), should be run with an intermediate permeability assigned to all nodes throughout the domain (assume 10-15 m2). For this initial simulation, user specifies a value of pressure at a single node at the seafloor boundary, and other pressures are bootstrapped by FEHM based on this value. Call this a "CH" simulation (cold hydrostatic). [NB: We could fix pressure at multiple seafloor nodes, might help to speed completion of this and later hydrostatic simulations. This could be facilitated with a new utility, discussed later.]
-- Run a restart simulation using results from the initial CH simulation, but with a lower permeability, reduced by 100x (10-17 m2). This might be sufficient to have generated a true CH pressure field, including at the seafloor, but good to repeat with permeability lower by 100x again (10-19 m2) to be sure. Also need to be sure that correct properties are used throughout, so we get the right thermal gradient through sediment etc. 
-- For the above, good to compare both T and P fields between CH simulations, to verify conditions are stable and as expected - there can be a small amount of internal T drift, at least at first, but eventually everything should stabilize.
-- FYI, I ran a test to compare run time with two CH approaches: fix seafloor and base temperatures versus fix all temperatures in entire grid. For some reason, the former runs faster by about 3x, not sure why. So, setting seafloor and base temperatures to the same, low value seems to be the best approach. 
+1. Open `cold_restart_1/config.yaml` in your text editor.
+    1. Modify the rock properties (other than permeability) according to research needs. This ensures that results for e.g. sediment are comparable to research runs.
+1. Open `cold_restart_1/cold_restart_1.dat` in your text editor.
+    1. Modify the `perm` macro with a ~100x lower permeabilty, e.g. $10^{-17}$.
+1. Run `FEHM`, monitor until complete:
+
+    ```zsh
+    cd ~/work/cold_restart_1
+    gofehml3
+    ```
+
+1. Compare the output against the prevous run with `fehmtk` or other tools.
+1. Repeat, lower permeability until the results are stable enough for your purposes.
 
 # Second run
     * Normal heat input at bottom (use heat_in to set this)
