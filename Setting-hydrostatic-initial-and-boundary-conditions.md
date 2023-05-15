@@ -359,8 +359,12 @@ We selected a fairly moderate permeability for the previous run in order to ensu
 1. Create a new run, based on the previous:
 
     ```zsh
-    fehmtk run_from_run warm/config.yaml warm_restart_1 --run_root warm_restart_1
+    fehmtk run_from_run warm/config.yaml warm_restart_1 --run_root warm_restart_1 --reset_zones top
     ```
+
+    > **Using --reset_zones top**
+    >
+    > This time when we created our new run, we used an argument that we didn't use previously. This is very important, and will be used for all restart runs going forward (including research runs). This replaces the pressure values for the specified zones (`top` in this case) with values from the source run's _initial_ conditions, rather than its final output. This ensures that the pressures we determined during our cold hydrostatic runs cannot drift over time during each run. By doing this in each model from here forward, we ensure that the cold hydrostatic boundary is maintained and consistent throughout all of our runs.
 
 1. Open `warm_restart_1/warm_restart_1.dat` in your text editor.
     1. Modify the `perm` macro with a ~100x lower permeabilty, e.g. $10^{-17}$.
