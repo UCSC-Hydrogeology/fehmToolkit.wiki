@@ -184,7 +184,7 @@ Now we need to set up the FEHM input file specifically for a cold hydrostatic ru
 1. Monitor the run and check the outputs when it completes successfully.
 1. Use `fehmtk` or separate tools to check that the output is as expected (constant temperature, hydrostatic pressures).
 
-## (Optional) Additional cold runs
+## (Optional) Additional cold hydrostatic runs
 Results from the previous are sufficient as a basis for the warm hydrostat runs. This section is useful if you want to use the cold hydrostat as a point of comparison for research runs.
 
 We selected a fairly moderate permeability for the previous run in order to ensure a fast equilibration to hydrostatic conditions. It is possible that this could allow some fluid flow to remain, so we can perform additional runs with lower values to be confident that we have achieved hydrostatic conditions. We should also check at this point to ensure that our rock properties are set according to research needs.
@@ -340,14 +340,42 @@ Now that we have the new boundary condition files, we need to set them in the FE
 1. Refer to `~/code/fehmToolkit/tutorial_files/hydrostat/warm.dat` if anything is unclear.
 1. Save the file.
 
+## Run FEHM
+1. With the configuration set, run FEHM as normal:
 
-## FEHM runs
+    ```zsh
+    cd ~/work/warm
+    gofehml3
+    ```
 
-TODO: copy FEHM run instructions from above.
-TODO: discuss restart runs, required in this case since moderate permeabilty makes convection possible. Use notes below for this.
+1. Monitor the run and check the outputs when it completes successfully.
+1. Use `fehmtk` or separate tools to check that the output is as expected (constant temperature, hydrostatic pressures).
 
-Moderate permeability is needed to allow excess pressures created by adding heat at the base to escape, but will result in sluggish convection, so not hydrostatic (yet).
-- Restart WH simulation with lower permeability throughout, 10-17 m2. This should get close to a truly hydrostatic case. Confirm this with one more restart, with permeability everywhere of 10-19 m2.
+## (Optional) Additional warm hydrostatic runs
+Results from the previous are sufficient as a basis for further research runs, but the initial conditions may reflect some fluid flow and therefore are not a true ambient hydrostat. This section is useful if you want a true ambient hydrostat, either as a point of comparison for research runs or because you want initial conditions with zero fluid flow.
+
+We selected a fairly moderate permeability for the previous run in order to ensure a fast equilibration to hydrostatic conditions. This likely allows some fluid flow to remain, particularly when in domains with substantial input heat. We can perform additional runs with lower values to eliminate any remaining flow. We should also check at this point to ensure that our rock properties are set according to research needs.
+
+1. Create a new run, based on the previous:
+
+    ```zsh
+    fehmtk run_from_run warm/config.yaml warm_restart_1 --run_root warm_restart_1
+    ```
+
+1. Open `warm_restart_1/warm_restart_1.dat` in your text editor.
+    1. Modify the `perm` macro with a ~100x lower permeabilty, e.g. $10^{-17}$.
+    1. Save the file.
+1. Run `FEHM`, monitor until complete:
+
+    ```zsh
+    cd ~/work/warm_restart_1
+    gofehml3
+    ```
+
+1. Compare the output against the prevous run with `fehmtk` or other tools.
+1. Repeat, lower permeability until the results are stable enough for your purposes.
+    * Running at $10^{-17}\ m^2$ should already be close to a truly hydrostatic case.
+    * A second run at $10^{-19}\ m^2$ is useful in confirming that not much has changed.
 
 # 3. Research runs
     * P and T constant at top only (enforced with flow and hflx macros)
