@@ -362,9 +362,7 @@ We selected a fairly moderate permeability for the previous run in order to ensu
     fehmtk run_from_run warm/config.yaml warm_restart_1 --run_root warm_restart_1 --reset_zones top
     ```
 
-    > **Using --reset_zones top**
-    >
-    > This time when we created our new run, we used an argument that we didn't use previously. This is very important, and will be used for all restart runs going forward (including research runs). This replaces the pressure values for the specified zones (`top` in this case) with values from the source run's _initial_ conditions, rather than its final output. This ensures that the pressures we determined during our cold hydrostatic runs cannot drift over time during each run. By doing this in each model from here forward, we ensure that the cold hydrostatic boundary is maintained and consistent throughout all of our runs.
+    * Note the use of `--reset zones`, see the discussion on this under [Research runs](# Research runs)
 
 1. Open `warm_restart_1/warm_restart_1.dat` in your text editor.
     1. Modify the `perm` macro with a ~100x lower permeabilty, e.g. $10^{-17}$.
@@ -382,13 +380,49 @@ We selected a fairly moderate permeability for the previous run in order to ensu
     * A second run at $10^{-19}\ m^2$ is useful in confirming that not much has changed.
 
 # 3. Research runs
-    * P and T constant at top only (enforced with flow and hflx macros)
-    * Normal heat input at bottom (same as previous)
-    * Permeability set according to research needs (rerun rock_properties)
-    * Each new run (including first) uses reset_zones to set top pressures to those in .ini
 
-Using intermediate or final WH simulation for initial condition, start a series of simulations in which permeabilities are assigned correctly. Sediment properties vary with depth, basement units are assigned according to goals. 
-- In general, best to  not change permeabilities in the basement aquifer by more than 100x between simulations. So, if WH simulation used for initial conditions had 10-17 m2 throughout, could use real sediment properties, assign some basement rocks to be 10-15 m2, get to dynamic equilibrium. Then restart again from last result, ramping up basement permeability as needed to 10-13 m2. From there, probably best to change to ≥10-12 m2, etc by 10x with each restart. 
+To create research runs, we only need to create a new run and set its rock properties according to research needs.
 
-	Most parts to the workflow above can be accomplished with existing Matlab tools, particularly mkfehmdir, with one key exception: instead of running ipres, take the output from the CH simulation, copy fin file --> iap file, then edit new iap file so that it has correct format (block of saturation, block of pressure, nothing else). This needs to be done after the CH simulation is complete, and before running mkfehmdir to create the initial WH simulation, because mkfehmdir takes the seafloor pressures from the iap file and applies these values to the seafloor when it creates an ini file. Thus we need to create an iap file outside of ipres to make this work. We need to carry over the seafloor pressure from CH because subsequent WH (or fully coupled and flowing) simulations may suffer from a bit of seafloor pressure drift - using the seafloor pressure from CH going forward helps to assure that the CH condition is maintained as desired. 
+1. Create a new run, based on one of the previous ones (could be a warm restart or a cold hydrostat instead):
 
+    ```zsh
+    fehmtk run_from_run warm/config.yaml my_research_run --run_root my_research_run
+    ```
+
+    > **Using --reset_zones top**
+    >
+    > This time when we created our new run, we used an argument that we didn't use previously. This is very important, and will be used for all restart runs going forward (including research runs). This replaces the pressure values for the specified zones (`top` in this case) with values from the source run's _initial_ conditions, rather than its final output. This ensures that the pressures we determined during our cold hydrostatic runs cannot drift over time during each run. By doing this in each model from here forward, we ensure that the cold hydrostatic boundary is maintained and consistent throughout all of our runs.
+
+    * If you use a cold hydrostat, remove `--restart zones top`, since you will want to use their results as your boundary conditions.
+        * You may also need to modify the FEHM input file, see the section on creating a warm hydrostatic run from guidance on this.
+
+1. Open `my_research_run/config.yaml` in your text editor and set the permeability according to research needs.
+
+    > **Avoiding rapid permeability changes**
+    >
+    > In general, it is best to not change permeabilities in the basement aquifer by more than 100x between simulations. So the previous run used $10^{-17}\ m^2$, and our research goal is $10^{-13}\ m^2$, we should start with a run at $10^{-15}\ m^2$, get to dynamic equilibrium, and use it as a basis for our research run at $10^{-13}\ m^2$. If you need even higher values (i.e. $≥10^{-12}\ m^2$), smaller steps of ~10x are recommended.
+
+1. If we changed anything in the previous step, rerun `rock_properties`:
+
+    ```zsh
+    fehmtk rock_properties ~/work/my_research_run/config.yaml
+    ```
+
+1. Open `my_research_run/my_research_run.dat` in your text editor.
+1. Remove the `perm` macro and its values.
+1. Add a new `perm` macro statement for the file we generated from our config:
+
+    ```
+    perm
+    file
+    my_research_run.perm
+    ```
+
+1. Save the file.
+
+1. Run `FEHM`, monitor until complete:
+
+    ```zsh
+    cd ~/work/my_research_run
+    gofehml3
+    ```
