@@ -381,7 +381,7 @@ We selected a fairly moderate permeability for the previous run in order to ensu
     fehmtk run_from_run warm/config.yaml warm_restart_1 --run_root warm_restart_1 --reset_zones top
     ```
 
-    * Note the use of `--reset zones`, see the discussion on this under [Research runs](# Research runs)
+    * Note the use of `--reset zones`, see the discussion on this under [Research runs](#research-runs)
 
 1. Open `warm_restart_1/warm_restart_1.dat` in your text editor.
     1. Modify the `perm` macro with a ~100x lower permeabilty, e.g. $10^{-17}$.
@@ -405,7 +405,7 @@ To create research runs, we only need to create a new run and set its rock prope
 1. Create a new run, based on one of the previous ones (could be a warm restart or a cold hydrostat instead):
 
     ```zsh
-    fehmtk run_from_run ~/work/warm/config.yaml my_research_run --run_root my_research_run
+    fehmtk run_from_run ~/work/warm/config.yaml my_research_run --run_root my_research_run --reset_zones top
     ```
 
     > **Using --reset_zones top**
