@@ -200,8 +200,8 @@ We selected a fairly moderate permeability for the previous run in order to ensu
 
 1. Open `cold_restart_1/config.yaml` in your text editor.
     1. Modify the rock properties (other than permeability) according to research needs. This ensures that results for e.g. sediment are comparable to research runs.
-    1. If using the tutorial grid, just check that the values used seem reasonable.
-1. If we changed anything in the previous step, rerun `rock_properties`:
+    1. Save the file.
+1. Rerun `rock_properties` to capture the changes we made:
 
     ```zsh
     fehmtk rock_properties ~/work/cold_restart_1/config.yaml
@@ -271,6 +271,12 @@ We will modify the run configuration to add the basal heat flow and add an open 
             outside_zones: ['bottom']
         ```
 
+1. Add a heat flux file to the `files_config` section:
+
+    ```yaml
+    heat_flux: warm.hflx
+    ```
+
 1. Refer to `~/code/fehmToolkit/tutorial_files/hydrostat/config_warm.yaml` if anything is unclear.
 1. Save `config.yaml` once everything is set correctly.
 1. Run `heat_flux`:
@@ -296,6 +302,12 @@ We will modify the run configuration to add the basal heat flow and add an open 
                 input_fluid_temp_degC: 2
             outside_zones: [top]
         ```
+
+1. Add a flow file to the `files_config` section:
+
+    ```yaml
+    flow: warm.flow
+    ```
 
 1. Refer to `~/code/fehmToolkit/tutorial_files/hydrostat/config_warm.yaml` if anything is unclear.
 1. Save `config.yaml` once everything is set correctly.
