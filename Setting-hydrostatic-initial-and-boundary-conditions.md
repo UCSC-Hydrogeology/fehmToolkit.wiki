@@ -35,6 +35,8 @@ First we need a grid. If you have your own already, you can skip this section, o
     cp ~/code/fehmToolkit/tutorial_files/box.lgi ~/work/mesh/box.lgi
     ```
 
+**Note:** replace `code` with the location where you store cloned repositories.
+
 1. Run LaGriT to create the mesh:
 
     ```zsh
