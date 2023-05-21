@@ -285,6 +285,8 @@ We will modify the run configuration to add the basal heat flow and add an open 
     fehmtk heat_flux ~/work/warm/config.yaml
     ```
 
+    * This will warn that the generate file is not referenced in `warm.dat`, this is okay as we'll add it in a [subsequent section](#set-boundary-conditions-in-fehm-input).
+
 ### Open fluid flow seafloor boundary
 
 1. Open `~/work/warm/config.yaml` in your text editor.
@@ -316,6 +318,7 @@ We will modify the run configuration to add the basal heat flow and add an open 
     ```zsh
     fehmtk flow ~/work/warm/config.yaml
     ```
+    * This will warn that the generate file is not referenced in `warm.dat`, this is okay as we'll add it in a [subsequent section](#set-boundary-conditions-in-fehm-input).
 
 ## Set boundary conditions in FEHM input
 Now that we have the new boundary condition files, we need to set them in the FEHM input file. We will also need to remove the previous boundary conditions.
