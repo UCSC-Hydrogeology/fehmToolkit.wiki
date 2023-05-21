@@ -381,7 +381,7 @@ We selected a fairly moderate permeability for the previous run in order to ensu
     fehmtk run_from_run warm/config.yaml warm_restart_1 --run_root warm_restart_1 --reset_zones top
     ```
 
-    * Note the use of `--reset zones`, see the discussion on this under [Research runs](#research-runs)
+    * Note the use of `--reset zones`, see the discussion on this under [Research runs](#3-research-runs)
 
 1. Open `warm_restart_1/warm_restart_1.dat` in your text editor.
     1. Modify the `perm` macro with a ~100x lower permeabilty, e.g. $10^{-17}$.
